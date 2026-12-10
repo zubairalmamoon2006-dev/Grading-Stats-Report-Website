@@ -23,6 +23,7 @@
 </script>
 <style>
 :root{
+  --hover-text:#5B3FBF; --hover-glow:rgba(91,63,191,0.22); /* heading/bold hover: deep violet */
   --cream:#FDF6D9;
   --cream-deep:#FBEFAF;
   --pink:#FFC7C7;
@@ -43,6 +44,7 @@
   --shadow-lift: 0 14px 34px rgba(36,28,61,0.14);
 }
 [data-theme="dark"]{
+  --hover-text:#FFE38A; --hover-glow:rgba(255,227,138,0.35); /* heading/bold hover: warm gold */
   --cream:#0f0a24;
   --cream-deep:#1a1240;
   --pink:#6b2f4a;
@@ -82,11 +84,11 @@ body::before{
   -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 30%, rgba(0,0,0,0.8) 60%, rgba(0,0,0,1) 100%);
 }
 h1,h2,h3,h4{font-family:'Outfit',system-ui,sans-serif; margin:0; letter-spacing:.2px; transition:color .15s ease, text-shadow .15s ease;}
-h1:hover,h2:hover,h3:hover,h4:hover{color:var(--pink-deep); text-shadow:0 2px 8px rgba(255,158,158,0.3);}
+h1:hover,h2:hover,h3:hover,h4:hover{color:var(--hover-text); text-shadow:0 2px 10px var(--hover-glow);}
 p{line-height:1.6;}
 a{color:inherit;}
 b{transition:color .15s ease, text-shadow .15s ease; cursor:default;}
-b:hover{color:var(--pink-deep); text-shadow:0 1px 6px rgba(255,158,158,0.25);}
+b:hover{color:var(--hover-text); text-shadow:0 1px 6px var(--hover-glow);}
 .mono{font-family:'JetBrains Mono',monospace;}
 
 /* ---------- LAYOUT ---------- */
@@ -410,8 +412,8 @@ footer{
 .logo-dark{display:none;}
 [data-theme="dark"] .logo-light{display:none;}
 [data-theme="dark"] .logo-dark{display:block;}
-[data-theme="dark"] .logo-ugac{background:linear-gradient(135deg, #1a1040, #0f0a24); border-radius:10px; padding:6px 10px;}
-[data-theme="dark"] .logo-ugac img{mix-blend-mode:normal; filter:none;}
+[data-theme="dark"] .logo-ugac img{mix-blend-mode:normal; filter:none;} /* transparent logo, no backing box */
+[data-theme="dark"] .dav-name{color:#ece6fa !important;} /* brighter team name on dark (overrides inline ink-soft) */
 [data-theme="dark"] .logo-dav img{mix-blend-mode:normal; filter:brightness(1.6);}
 @media(max-width:980px){.logo-corner img{height:38px; mix-blend-mode:normal;} .dav-name{display:none!important;} .logo-dav{right:130px;}}
 
@@ -708,12 +710,12 @@ section.block.parallax-far{
 
   </nav>
 
-  <main class="main" style="position:relative;">
+  <main class="main page-enter" style="position:relative;">
     <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
     <div class="logo-corner logo-dav" style="display:flex;align-items:center;gap:8px;"><span class="dav-name" style="font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;">Data Analytics and Visualization Team</span><img src="images/dav.png" alt="DAV Team"></div>
 
     <!-- METHODOLOGY -->
-    <section id="methodology" class="block">
+    <section id="methodology" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>Methodology</h2></div>
         <div class="card-body">
@@ -742,7 +744,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 1 & 2 & 3: FRESHIE / SOPHIE / THIRDIE -->
-    <section id="freshies" class="block">
+    <section id="freshies" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>① First Year Average Grades of Common Courses</h2></div>
         <div class="card-body">
@@ -761,7 +763,7 @@ section.block.parallax-far{
       </div>
     </section>
 
-    <section id="sophies" class="block">
+    <section id="sophies" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>② Mandatory Core Courses · Sophomores</h2></div>
         <div class="card-body">
@@ -769,14 +771,14 @@ section.block.parallax-far{
             <div class="table-scroll"><table class="heatmap"><thead><tr><th></th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(232,237,176);color:#1a1330">7.21</td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330">7.27</td></tr><tr><th class='rowlabel'>CE</th><td class="hm-cell" style="background:rgb(229,237,179);color:#1a1330">7.08</td><td class="hm-cell" style="background:rgb(237,236,172);color:#1a1330">7.37</td></tr><tr><th class='rowlabel'>CL</th><td class="hm-cell" style="background:rgb(228,237,179);color:#1a1330">7.07</td><td class="hm-cell" style="background:rgb(227,237,181);color:#1a1330">7.01</td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(233,237,175);color:#1a1330">7.23</td><td class="hm-cell" style="background:rgb(233,237,176);color:#1a1330">7.22</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(242,236,167);color:#1a1330">7.56</td><td class="hm-cell" style="background:rgb(238,236,171);color:#1a1330">7.40</td></tr><tr><th class='rowlabel'>EN</th><td class="hm-cell" style="background:rgb(235,236,173);color:#1a1330">7.31</td><td class="hm-cell" style="background:rgb(220,237,186);color:#1a1330">6.78</td></tr><tr><th class='rowlabel'>EP</th><td class="hm-cell" style="background:rgb(225,237,182);color:#1a1330">6.96</td><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330">7.02</td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(245,236,164);color:#1a1330">7.66</td><td class="hm-cell" style="background:rgb(251,235,160);color:#1a1330">7.86</td></tr><tr><th class='rowlabel'>IEOR</th><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(254,214,148);color:#1a1330">8.33</td></tr><tr><th class='rowlabel'>ME</th><td class="hm-cell" style="background:rgb(239,236,170);color:#1a1330">7.44</td><td class="hm-cell" style="background:rgb(236,236,172);color:#1a1330">7.34</td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell" style="background:rgb(239,236,170);color:#1a1330">7.44</td><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330">7.03</td></tr></tbody></table></div>
             <div class="note-box">
               <h4>Reading this heatmap</h4>
-              <p>Compares the average grades of second-year students across the 2024 and 2025 academic batches. Averages are calculated exclusively using mandatory department core courses.</p>
+              <p>This heatmap compares the average grades of second year students across the 2024 and 2025 academic batches. The average grades are calculated exclusively using mandatory department core courses only.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="thirdies" class="block">
+    <section id="thirdies" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>③ Mandatory Core Courses · Thirdies</h2></div>
         <div class="card-body">
@@ -784,7 +786,7 @@ section.block.parallax-far{
             <div class="table-scroll"><table class="heatmap"><thead><tr><th></th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(236,236,172);color:#1a1330">7.35</td><td class="hm-cell" style="background:rgb(238,236,170);color:#1a1330">7.42</td></tr><tr><th class='rowlabel'>CE</th><td class="hm-cell" style="background:rgb(231,237,177);color:#1a1330">7.15</td><td class="hm-cell" style="background:rgb(240,236,169);color:#1a1330">7.48</td></tr><tr><th class='rowlabel'>CL</th><td class="hm-cell" style="background:rgb(230,237,178);color:#1a1330">7.12</td><td class="hm-cell" style="background:rgb(225,237,182);color:#1a1330">6.95</td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(235,236,174);color:#1a1330">7.30</td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330">7.28</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(244,236,166);color:#1a1330">7.62</td><td class="hm-cell" style="background:rgb(242,236,167);color:#1a1330">7.55</td></tr><tr><th class='rowlabel'>EN</th><td class="hm-cell" style="background:rgb(237,236,172);color:#1a1330">7.38</td><td class="hm-cell" style="background:rgb(229,237,178);color:#1a1330">7.10</td></tr><tr><th class='rowlabel'>EP</th><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330">7.02</td><td class="hm-cell" style="background:rgb(228,237,180);color:#1a1330">7.05</td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330">7.72</td><td class="hm-cell" style="background:rgb(253,235,158);color:#1a1330">7.92</td></tr><tr><th class='rowlabel'>IEOR</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>ME</th><td class="hm-cell" style="background:rgb(234,236,175);color:#1a1330">7.25</td><td class="hm-cell" style="background:rgb(238,236,171);color:#1a1330">7.41</td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell" style="background:rgb(241,236,168);color:#1a1330">7.51</td><td class="hm-cell" style="background:rgb(232,237,176);color:#1a1330">7.18</td></tr></tbody></table></div>
             <div class="note-box">
               <h4>Reading this heatmap</h4>
-              <p>Compares the average grades of third-year students across the 2024 and 2025 academic batches, again using mandatory department core courses only.</p>
+              <p>This heatmap compares the average grades of third year students across the 2024 and 2025 academic batches. The average grades are calculated exclusively using mandatory department core courses only.</p>
             </div>
           </div>
         </div>
@@ -792,7 +794,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 4: ELECTIVES -->
-    <section id="electives" class="block">
+    <section id="electives" class="block reveal">
       <div class="card">
         <div class="card-header blue">
           <h2>④ Department-wise Electives Average Grades</h2>
@@ -836,7 +838,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 5: MINORS -->
-    <section id="minors" class="block">
+    <section id="minors" class="block reveal">
       <div class="card">
         <div class="card-header pink">
           <h2>⑤ Department-wise Minors Average Grades</h2>
@@ -844,10 +846,10 @@ section.block.parallax-far{
         </div>
         <div class="card-body">
           <div class="sec-kicker">2024 &amp; 2025</div>
-          <div class="table-scroll"><table class="heatmap minors"><thead><tr><th></th><th>Autumn 2024</th><th>Spring 2024</th><th>Autumn 2025</th><th>Spring 2025</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(242,236,168);color:#1a1330"><b>6.91</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330"><b>6.29</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(226,237,181);color:#1a1330"><b>6.23</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(231,237,177);color:#1a1330"><b>6.45</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>BB</th><td class="hm-cell" style="background:rgb(254,212,147);color:#1a1330"><b>7.95</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(252,185,137);color:#1a1330"><b>8.47</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(255,232,155);color:#1a1330"><b>7.56</b><br><span class="n-tag">n=7</span></td><td class="hm-cell" style="background:rgb(254,219,150);color:#1a1330"><b>7.81</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.19</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.76</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(255,234,156);color:#1a1330"><b>7.52</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(230,237,178);color:#1a1330"><b>6.42</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DH</th><td class="hm-cell" style="background:rgb(254,213,148);color:#1a1330"><b>7.92</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(254,208,146);color:#1a1330"><b>8.02</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(251,165,130);color:#1a1330"><b>8.85</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>OS</th><td class="hm-cell" style="background:rgb(245,236,164);color:#1a1330"><b>7.08</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(251,235,160);color:#1a1330"><b>7.32</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(241,236,168);color:#1a1330"><b>6.88</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(255,234,156);color:#1a1330"><b>7.51</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>EC</th><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.76</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(205,239,200);color:#1a1330"><b>5.30</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(233,237,175);color:#1a1330"><b>6.54</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(219,238,188);color:#1a1330"><b>5.91</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(235,236,173);color:#1a1330"><b>6.64</b><br><span class="n-tag">n=4</span></td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>ENT</th><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(254,215,149);color:#1a1330"><b>7.88</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(253,193,140);color:#1a1330"><b>8.31</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(253,196,141);color:#1a1330"><b>8.25</b><br><span class="n-tag">n=12</span></td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(216,238,190);color:#1a1330"><b>5.80</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(248,105,107);color:#ffffff"><b>10.00</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,174,133);color:#1a1330"><b>8.67</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>HSS</th><td class="hm-cell" style="background:rgb(251,154,125);color:#1a1330"><b>9.06</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(253,205,145);color:#1a1330"><b>8.08</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(253,198,142);color:#1a1330"><b>8.21</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>MA</th><td class="hm-cell" style="background:rgb(234,236,175);color:#1a1330"><b>6.57</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.16</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.21</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330"><b>6.58</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MG</th><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.46</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(218,238,188);color:#1a1330"><b>5.89</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(249,235,161);color:#1a1330"><b>7.25</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(246,236,164);color:#1a1330"><b>7.12</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>PH</th><td class="hm-cell" style="background:rgb(255,226,153);color:#1a1330"><b>7.67</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(250,235,161);color:#1a1330"><b>7.27</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(243,236,167);color:#1a1330"><b>6.97</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(220,237,187);color:#1a1330"><b>5.96</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>Robotics</th><td class="hm-cell" style="background:rgb(233,237,175);color:#1a1330"><b>6.53</b><br><span class="n-tag">n=4</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(198,239,206);color:#1a1330"><b>5.02</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(255,229,154);color:#1a1330"><b>7.61</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>SysCon</th><td class="hm-cell" style="background:rgb(246,236,164);color:#1a1330"><b>7.12</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.17</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(254,217,149);color:#1a1330"><b>7.85</b><br><span class="n-tag">n=10</span></td><td class="hm-cell" style="background:rgb(253,206,145);color:#1a1330"><b>8.06</b><br><span class="n-tag">n=7</span></td></tr><tr><th class='rowlabel'>SI</th><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(251,169,131);color:#1a1330"><b>8.76</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,199,142);color:#1a1330"><b>8.19</b><br><span class="n-tag">n=2</span></td></tr></tbody></table></div>
+          <div class="table-scroll"><table class="heatmap minors"><thead><tr><th></th><th>Autumn 2024</th><th>Spring 2024</th><th>Autumn 2025</th><th>Spring 2025</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(242,236,168);color:#1a1330"><b>6.91</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330"><b>6.29</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(226,237,181);color:#1a1330"><b>6.23</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(231,237,177);color:#1a1330"><b>6.45</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>BB</th><td class="hm-cell" style="background:rgb(254,212,147);color:#1a1330"><b>7.95</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(252,185,137);color:#1a1330"><b>8.47</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(255,232,155);color:#1a1330"><b>7.56</b><br><span class="n-tag">n=7</span></td><td class="hm-cell" style="background:rgb(254,219,150);color:#1a1330"><b>7.81</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.19</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.76</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(255,234,156);color:#1a1330"><b>7.52</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(230,237,178);color:#1a1330"><b>6.42</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DH</th><td class="hm-cell" style="background:rgb(254,213,148);color:#1a1330"><b>7.92</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(254,208,146);color:#1a1330"><b>8.02</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(251,165,130);color:#1a1330"><b>8.85</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DS</th><td class="hm-cell" style="background:rgb(245,236,164);color:#1a1330"><b>7.08</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(251,235,160);color:#1a1330"><b>7.32</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(241,236,168);color:#1a1330"><b>6.88</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(255,234,156);color:#1a1330"><b>7.51</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>EC</th><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.76</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(205,239,200);color:#1a1330"><b>5.30</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(233,237,175);color:#1a1330"><b>6.54</b><br><span class="n-tag">n=4</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(219,238,188);color:#1a1330"><b>5.91</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(235,236,173);color:#1a1330"><b>6.64</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>ENT</th><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(254,215,149);color:#1a1330"><b>7.88</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(253,193,140);color:#1a1330"><b>8.31</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(253,196,141);color:#1a1330"><b>8.25</b><br><span class="n-tag">n=12</span></td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(216,238,190);color:#1a1330"><b>5.80</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(248,105,107);color:#ffffff"><b>10.00</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,174,133);color:#1a1330"><b>8.67</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>HSS</th><td class="hm-cell" style="background:rgb(251,154,125);color:#1a1330"><b>9.06</b><br><span class="n-tag">n=1</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(253,205,145);color:#1a1330"><b>8.08</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(253,198,142);color:#1a1330"><b>8.21</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>MA</th><td class="hm-cell" style="background:rgb(234,236,175);color:#1a1330"><b>6.57</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.16</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.21</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330"><b>6.58</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MG</th><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.46</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(218,238,188);color:#1a1330"><b>5.89</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(249,235,161);color:#1a1330"><b>7.25</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(246,236,164);color:#1a1330"><b>7.12</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>PH</th><td class="hm-cell" style="background:rgb(255,226,153);color:#1a1330"><b>7.67</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(250,235,161);color:#1a1330"><b>7.27</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(243,236,167);color:#1a1330"><b>6.97</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(220,237,187);color:#1a1330"><b>5.96</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>Robotics</th><td class="hm-cell" style="background:rgb(233,237,175);color:#1a1330"><b>6.53</b><br><span class="n-tag">n=4</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(198,239,206);color:#1a1330"><b>5.02</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(255,229,154);color:#1a1330"><b>7.61</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>SysCon</th><td class="hm-cell" style="background:rgb(246,236,164);color:#1a1330"><b>7.12</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.17</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(254,217,149);color:#1a1330"><b>7.85</b><br><span class="n-tag">n=10</span></td><td class="hm-cell" style="background:rgb(253,206,145);color:#1a1330"><b>8.06</b><br><span class="n-tag">n=7</span></td></tr><tr><th class='rowlabel'>SI</th><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(251,169,131);color:#1a1330"><b>8.76</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,199,142);color:#1a1330"><b>8.19</b><br><span class="n-tag">n=2</span></td></tr></tbody></table></div>
 
           <div class="sec-kicker" style="margin-top:24px;">2022 &amp; 2023</div>
-          <div class="table-scroll"><table class="heatmap minors"><thead><tr><th></th><th>Autumn 2022</th><th>Spring 2022</th><th>Autumn 2023</th><th>Spring 2023</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(211,238,194);color:#1a1330"><b>5.58</b><br><span class="n-tag">n=7</span></td><td class="hm-cell" style="background:rgb(200,239,204);color:#1a1330"><b>5.08</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(210,238,195);color:#1a1330"><b>5.54</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(205,238,200);color:#1a1330"><b>5.32</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>BB</th><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.13</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(251,154,125);color:#1a1330"><b>9.06</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(255,228,153);color:#1a1330"><b>7.64</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(253,203,144);color:#1a1330"><b>8.12</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.14</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(242,236,168);color:#1a1330"><b>6.91</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(232,237,176);color:#1a1330"><b>6.48</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(245,236,165);color:#1a1330"><b>7.04</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DH</th><td class="hm-cell" style="background:rgb(251,157,127);color:#1a1330"><b>9.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(221,237,186);color:#1a1330"><b>6.00</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,171,132);color:#1a1330"><b>8.74</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.16</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DS</th><td class="hm-cell" style="background:rgb(253,198,142);color:#1a1330"><b>8.21</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(250,235,160);color:#1a1330"><b>7.29</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(254,218,150);color:#1a1330"><b>7.82</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(239,236,170);color:#1a1330"><b>6.79</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>EC</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(255,228,153);color:#1a1330"><b>7.63</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(235,236,173);color:#1a1330"><b>6.63</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.19</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(224,237,183);color:#1a1330"><b>6.13</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>ENT</th><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,187,138);color:#1a1330"><b>8.43</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(251,163,129);color:#1a1330"><b>8.88</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,175,133);color:#1a1330"><b>8.65</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.17</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>HSS</th><td class="hm-cell" style="background:rgb(255,235,156);color:#1a1330"><b>7.48</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(252,178,134);color:#1a1330"><b>8.60</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,183,136);color:#1a1330"><b>8.50</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>MA</th><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.74</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(237,236,172);color:#1a1330"><b>6.71</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.44</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330"><b>6.58</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MG</th><td class="hm-cell" style="background:rgb(254,224,152);color:#1a1330"><b>7.72</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(250,235,161);color:#1a1330"><b>7.27</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(254,219,150);color:#1a1330"><b>7.80</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(243,236,166);color:#1a1330"><b>6.98</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell" style="background:rgb(248,105,107);color:#ffffff"><b>10.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>PH</th><td class="hm-cell" style="background:rgb(254,215,148);color:#1a1330"><b>7.89</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.46</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(214,238,192);color:#1a1330"><b>5.71</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>Robotics</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>SysCon</th><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330"><b>6.29</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(253,207,145);color:#1a1330"><b>8.04</b><br><span class="n-tag">n=10</span></td><td class="hm-cell" style="background:rgb(254,218,150);color:#1a1330"><b>7.82</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(255,229,154);color:#1a1330"><b>7.61</b><br><span class="n-tag">n=11</span></td></tr><tr><th class='rowlabel'>SI</th><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.14</b><br><span class="n-tag">n=2</span></td><td class="hm-cell hm-empty">—</td></tr></tbody></table></div>
+          <div class="table-scroll"><table class="heatmap minors"><thead><tr><th></th><th>Autumn 2022</th><th>Spring 2022</th><th>Autumn 2023</th><th>Spring 2023</th></tr></thead><tbody><tr><th class='rowlabel'>AE</th><td class="hm-cell" style="background:rgb(211,238,194);color:#1a1330"><b>5.58</b><br><span class="n-tag">n=7</span></td><td class="hm-cell" style="background:rgb(200,239,204);color:#1a1330"><b>5.08</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(210,238,195);color:#1a1330"><b>5.54</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(205,238,200);color:#1a1330"><b>5.32</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>BB</th><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.13</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(251,154,125);color:#1a1330"><b>9.06</b><br><span class="n-tag">n=5</span></td><td class="hm-cell" style="background:rgb(255,228,153);color:#1a1330"><b>7.64</b><br><span class="n-tag">n=6</span></td><td class="hm-cell" style="background:rgb(253,203,144);color:#1a1330"><b>8.12</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>CS</th><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.14</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(242,236,168);color:#1a1330"><b>6.91</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(232,237,176);color:#1a1330"><b>6.48</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(245,236,165);color:#1a1330"><b>7.04</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DH</th><td class="hm-cell" style="background:rgb(251,157,127);color:#1a1330"><b>9.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(221,237,186);color:#1a1330"><b>6.00</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,171,132);color:#1a1330"><b>8.74</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.16</b><br><span class="n-tag">n=4</span></td></tr><tr><th class='rowlabel'>DS</th><td class="hm-cell" style="background:rgb(253,198,142);color:#1a1330"><b>8.21</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(250,235,160);color:#1a1330"><b>7.29</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(254,218,150);color:#1a1330"><b>7.82</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(239,236,170);color:#1a1330"><b>6.79</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>EC</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>EE</th><td class="hm-cell" style="background:rgb(255,228,153);color:#1a1330"><b>7.63</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(235,236,173);color:#1a1330"><b>6.63</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(248,235,162);color:#1a1330"><b>7.19</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(224,237,183);color:#1a1330"><b>6.13</b><br><span class="n-tag">n=3</span></td></tr><tr><th class='rowlabel'>ENT</th><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(252,187,138);color:#1a1330"><b>8.43</b><br><span class="n-tag">n=4</span></td><td class="hm-cell" style="background:rgb(255,227,153);color:#1a1330"><b>7.65</b><br><span class="n-tag">n=5</span></td></tr><tr><th class='rowlabel'>ES</th><td class="hm-cell" style="background:rgb(251,163,129);color:#1a1330"><b>8.88</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,175,133);color:#1a1330"><b>8.65</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.17</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>HSS</th><td class="hm-cell" style="background:rgb(255,235,156);color:#1a1330"><b>7.48</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(252,178,134);color:#1a1330"><b>8.60</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(252,183,136);color:#1a1330"><b>8.50</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>MA</th><td class="hm-cell" style="background:rgb(215,238,191);color:#1a1330"><b>5.74</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(237,236,172);color:#1a1330"><b>6.71</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.44</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(234,236,174);color:#1a1330"><b>6.58</b><br><span class="n-tag">n=2</span></td></tr><tr><th class='rowlabel'>MG</th><td class="hm-cell" style="background:rgb(254,224,152);color:#1a1330"><b>7.72</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(250,235,161);color:#1a1330"><b>7.27</b><br><span class="n-tag">n=3</span></td><td class="hm-cell" style="background:rgb(254,219,150);color:#1a1330"><b>7.80</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(243,236,166);color:#1a1330"><b>6.98</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>MM</th><td class="hm-cell" style="background:rgb(248,105,107);color:#ffffff"><b>10.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(254,209,146);color:#1a1330"><b>8.00</b><br><span class="n-tag">n=2</span></td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>PH</th><td class="hm-cell" style="background:rgb(254,215,148);color:#1a1330"><b>7.89</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=1</span></td><td class="hm-cell" style="background:rgb(254,235,157);color:#1a1330"><b>7.46</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(214,238,192);color:#1a1330"><b>5.71</b><br><span class="n-tag">n=1</span></td></tr><tr><th class='rowlabel'>Robotics</th><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td><td class="hm-cell hm-empty">—</td></tr><tr><th class='rowlabel'>SysCon</th><td class="hm-cell" style="background:rgb(227,237,180);color:#1a1330"><b>6.29</b><br><span class="n-tag">n=8</span></td><td class="hm-cell" style="background:rgb(253,207,145);color:#1a1330"><b>8.04</b><br><span class="n-tag">n=10</span></td><td class="hm-cell" style="background:rgb(254,218,150);color:#1a1330"><b>7.82</b><br><span class="n-tag">n=9</span></td><td class="hm-cell" style="background:rgb(255,229,154);color:#1a1330"><b>7.61</b><br><span class="n-tag">n=11</span></td></tr><tr><th class='rowlabel'>SI</th><td class="hm-cell hm-empty">—</td><td class="hm-cell" style="background:rgb(252,235,158);color:#1a1330"><b>7.38</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(253,195,141);color:#1a1330"><b>8.27</b><br><span class="n-tag">n=2</span></td><td class="hm-cell" style="background:rgb(247,236,163);color:#1a1330"><b>7.14</b><br><span class="n-tag">n=2</span></td></tr></tbody></table></div>
 
           <div class="note-box" style="margin-top:18px;">
             <h4>Notes</h4>
@@ -878,7 +880,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 6: CBS -->
-    <section id="cbs" class="block">
+    <section id="cbs" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>⑥ CBS Analysis &amp; Top 30 Courses</h2></div>
         <div class="card-body">
@@ -922,7 +924,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 7: OVERALL DEPT AVG -->
-    <section id="deptavg" class="block">
+    <section id="deptavg" class="block reveal">
       <div class="card">
         <div class="card-header blue"><h2>⑦ Overall Department-wise Average Grades Across Years</h2></div>
         <div class="card-body">
@@ -951,7 +953,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 8: AUTUMN VS SPRING -->
-    <section id="autumnspring" class="block">
+    <section id="autumnspring" class="block reveal">
       <div class="card">
         <div class="card-header blue"><h2>⑧ Average Grades of Department: Autumn vs Spring, 2024 vs 2025</h2></div>
         <div class="card-body">
@@ -962,7 +964,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 9: AP GRADES -->
-    <section id="apgrades" class="block">
+    <section id="apgrades" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>⑨ Department-wise AP Grade Distribution</h2></div>
         <div class="card-body">
@@ -982,7 +984,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 10: AA% -->
-    <section id="aapercent" class="block">
+    <section id="aapercent" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>⑩ Number of Courses vs Percentage of Students Receiving AA</h2></div>
         <div class="card-body">
@@ -998,7 +1000,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 11: COURSES VS AVG -->
-    <section id="coursesavg" class="block">
+    <section id="coursesavg" class="block reveal">
       <div class="card">
         <div class="card-header pink"><h2>⑪ Number of Courses vs Average Grades</h2></div>
         <div class="card-body">
@@ -1025,7 +1027,7 @@ section.block.parallax-far{
     </section>
 
     <!-- 12: RECOMMENDER -->
-    <section id="recommender" class="block">
+    <section id="recommender" class="block reveal">
       <div class="card">
         <div class="card-header yellow"><h2>⑫ Course Recommender 3.0</h2></div>
         <div class="card-body">
@@ -1048,14 +1050,11 @@ section.block.parallax-far{
       <div class="icon-orb"><img src="images/dav.png" alt="DAV Team"></div>
     </div>
 
-    <footer>
-      Web edition generated from the original PDF report, all figures reproduced as published by the DAV Team.
-    </footer>
   </main>
 </div>
 
 <script>
-const CHART_DATA = {"elecAutumnG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "v24": [7.21, 8.2, 7.55, 7.99, 6.98, 8.29, 7.78, 7.49, 7.32, 8.29], "n24": [33, 29, 46, 31, 29, 29, 13, 51, 22, 10], "v25": [6.63, 8.42, 7.73, 7.99, 7.57, 7.73, 7.85, 7.83, 7.55, 8.48], "n25": [31, 28, 49, 31, 27, 39, 16, 54, 26, 9]}, "elecAutumnG2": {"labels": ["ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "v24": [7.31, 8.9, 8.5, 8.4, 7.75, 7.86, 7.45, 7.93, 8.08, 7.65], "n24": [22, 47, 40, 80, 13, 41, 38, 53, 34, 25], "v25": [7.6, 8.45, 8.15, 8.68, 7.61, 7.59, 7.18, 8.03, 7.57, 7.85], "n25": [22, 42, 38, 92, 13, 39, 34, 47, 41, 29]}, "elecSpringG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "v24": [6.85, 7.8, 7.52, 7.61, 7.18, 7.52, 7.41, 7.85, 7.65, 8.37], "n24": [26, 22, 35, 32, 14, 27, 11, 44, 19, 11], "v25": [7.02, 7.96, 7.78, 7.81, 7.13, 7.45, 7.55, 7.86, 7.38, 8.54], "n25": [34, 26, 43, 35, 22, 39, 14, 54, 22, 14]}, "elecSpringG2": {"labels": ["ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "v24": [8.23, 8.44, 8.41, 8.64, 7.45, 7.1, 7.75, 8.33, 7.89, 7.78], "n24": [19, 36, 21, 60, 7, 30, 34, 39, 24, 25], "v25": [8.19, 8.48, 7.65, 8.54, 7.17, 7.62, 7.63, 7.42, 7.61, 8.04], "n25": [23, 37, 33, 72, 11, 39, 42, 37, 39, 29]}, "elecSD": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "y2025": [1.263, 0.814, 0.807, 1.098, 1.182, 0.904, 0.728, 0.809, 0.979, 0.469, 0.92, 0.79, 1.061, 0.625, 1.195, 1.044, 0.984, 0.585, 1.131, 1.018], "y2024": [1.087, 0.979, 0.979, 1.111, 1.12, 0.887, 0.668, 0.973, 1.017, 0.457, 0.828, 0.742, 0.878, 0.726, 1.363, 1.053, 0.867, 0.725, 0.991, 1.154]}, "deptSD": {"labels": ["AE", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "y2025": [1.21, 0.818, 1.109, 1.122, 0.886, 0.827, 0.783, 1.048, 0.537, 0.968, 0.79, 1.058, 0.623, 1.177, 1.047, 0.953, 0.61, 1.103, 1.073], "y2024": [1.033, 0.936, 1.123, 1.083, 1.194, 0.738, 0.982, 0.98, 0.481, 0.848, 0.742, 0.884, 0.723, 1.31, 1.221, 0.847, 0.755, 0.95, 1.082]}, "overallG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "years": [2022, 2023, 2024, 2025], "data": {"2022": [6.92, 8.2, 7.2, 7.65, 7.03, 7.57, 7.64, 7.58, 7.18, 8.7], "2023": [7.09, 8.27, 7.04, 7.94, 7.08, 7.57, 7.72, 7.75, 7.13, 8.31], "2024": [7.26, 8.04, 7.28, 7.87, 7.31, 7.72, 7.79, 7.79, 7.49, 8.31], "2025": [7.07, 7.89, 7.49, 8.17, 7.24, 7.55, 7.77, 7.7, 7.35, 8.4]}}, "overallG2": {"labels": ["ES", "GP", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "years": [2022, 2023, 2024, 2025], "data": {"2022": [7.75, 8.09, 8.2, 7.22, 6.67, 7.61, 7.77, 7.19, 7.46], "2023": [7.71, 7.88, 8.67, 7.09, 6.73, 7.49, 7.84, 7.34, 7.61], "2024": [7.83, 8.44, 8.61, 7.15, 7.54, 7.33, 7.86, 7.49, 7.39], "2025": [7.78, 8.38, 8.54, 7.61, 6.78, 7.54, 7.94, 7.17, 7.54]}}, "avsG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "a24": [7.34, 8.25, 7.28, 7.74, 7.24, 7.83, 7.8, 7.74, 7.51, 8.35], "a25": [7.06, 7.96, 7.53, 8.32, 7.11, 7.56, 7.81, 7.62, 7.33, 8.45], "s24": [7.13, 7.68, 7.3, 8.06, 7.4, 7.56, 7.3, 7.84, 7.47, 8.27], "s25": [7.09, 7.8, 7.45, 8.02, 7.37, 7.54, 7.61, 7.79, 7.38, 8.39]}, "avsG2": {"labels": ["ES", "GP", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "a24": [7.71, 8.53, 8.55, 7.18, 7.71, 7.24, 7.69, 7.45, 7.47], "a25": [7.92, 8.31, 8.54, 7.68, 6.91, 7.3, 7.89, 7.32, 7.67], "s24": [7.97, 8.39, 8.64, 7.06, 7.36, 7.45, 8.05, 7.56, 7.34], "s25": [7.63, 8.43, 8.54, 7.54, 6.65, 7.74, 7.99, 7.02, 7.44]}, "aa": {"labels": ["0-10%", "10-20%", "20-30%", "30-40%", "40-50%", "50-60%", "60-70%", "70-80%", "80-90%", "90-100%"], "y2024": [459, 492, 259, 108, 71, 40, 37, 19, 15, 2], "y2025": [496, 542, 288, 134, 72, 47, 34, 32, 16, 4]}, "kdeMinors": [{"year": 2022, "sd": 1.146, "n": 57, "mode": 7.79}, {"year": 2023, "sd": 0.987, "n": 56, "mode": 7.57}, {"year": 2024, "sd": 1.044, "n": 62, "mode": 7.22}, {"year": 2025, "sd": 1.216, "n": 68, "mode": 7.25}], "coursesDist": {"2024": {"n": 1824, "mean": 7.799, "sd": 1.378, "median": 7.947}, "2025": {"n": 1997, "mean": 7.804, "sd": 1.379, "median": 8.0}}};
+const CHART_DATA = {"elecAutumnG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "v24": [7.21, 8.2, 7.55, 7.99, 6.98, 8.29, 7.78, 7.49, 7.32, 8.29], "n24": [33, 29, 46, 31, 29, 29, 13, 51, 22, 10], "v25": [6.63, 8.42, 7.73, 7.99, 7.57, 7.73, 7.85, 7.83, 7.55, 8.48], "n25": [31, 28, 49, 31, 27, 39, 16, 54, 26, 9]}, "elecAutumnG2": {"labels": ["ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "v24": [7.31, 8.9, 8.5, 8.4, 7.75, 7.86, 7.45, 7.93, 8.08, 7.65], "n24": [22, 47, 40, 80, 13, 41, 38, 53, 34, 25], "v25": [7.6, 8.45, 8.15, 8.68, 7.61, 7.59, 7.18, 8.03, 7.57, 7.85], "n25": [22, 42, 38, 92, 13, 39, 34, 47, 41, 29]}, "elecSpringG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "v24": [6.85, 7.8, 7.52, 7.61, 7.18, 7.52, 7.41, 7.85, 7.65, 8.37], "n24": [26, 22, 35, 32, 14, 27, 11, 44, 19, 11], "v25": [7.02, 7.96, 7.78, 7.81, 7.13, 7.45, 7.55, 7.86, 7.38, 8.54], "n25": [34, 26, 43, 35, 22, 39, 14, 54, 22, 14]}, "elecSpringG2": {"labels": ["ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "v24": [8.23, 8.44, 8.41, 8.64, 7.45, 7.1, 7.75, 8.33, 7.89, 7.78], "n24": [19, 36, 21, 60, 7, 30, 34, 39, 24, 25], "v25": [8.19, 8.48, 7.65, 8.54, 7.17, 7.62, 7.63, 7.42, 7.61, 8.04], "n25": [23, 37, 33, 72, 11, 39, 42, 37, 39, 29]}, "elecSD": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "y2025": [1.263, 0.814, 0.807, 1.098, 1.182, 0.904, 0.728, 0.809, 0.979, 0.469, 0.92, 0.79, 1.061, 0.625, 1.195, 1.044, 0.984, 0.585, 1.131, 1.018], "y2024": [1.087, 0.979, 0.979, 1.111, 1.12, 0.887, 0.668, 0.973, 1.017, 0.457, 0.828, 0.742, 0.878, 0.726, 1.363, 1.053, 0.867, 0.725, 0.991, 1.154]}, "deptSD": {"labels": ["AE", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "y2025": [1.21, 0.818, 1.109, 1.122, 0.886, 0.827, 0.783, 1.048, 0.537, 0.968, 0.79, 1.058, 0.623, 1.177, 1.047, 0.953, 0.61, 1.103, 1.073], "y2024": [1.033, 0.936, 1.123, 1.083, 1.194, 0.738, 0.982, 0.98, 0.481, 0.848, 0.742, 0.884, 0.723, 1.31, 1.221, 0.847, 0.755, 0.95, 1.082]}, "overallG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "years": [2022, 2023, 2024, 2025], "data": {"2022": [6.92, 8.2, 7.2, 7.65, 7.03, 7.57, null, 7.58, 7.18, 8.7], "2023": [7.09, 8.27, 7.04, 7.94, 7.08, 7.57, 7.64, 7.75, 7.13, 8.31], "2024": [7.26, 8.04, 7.28, 7.87, 7.31, 7.72, 7.72, 7.79, 7.49, 8.31], "2025": [7.07, 7.89, 7.49, 8.17, 7.24, 7.55, 7.77, 7.7, 7.35, 8.4]}}, "overallG2": {"labels": ["ES", "GP", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "years": [2022, 2023, 2024, 2025], "data": {"2022": [7.75, 8.09, 8.2, 7.22, 6.67, 7.61, 7.77, 7.19, 7.46], "2023": [7.71, 7.88, 8.67, 7.09, 6.73, 7.49, 7.84, 7.34, 7.61], "2024": [7.83, 8.44, 8.61, 7.15, 7.54, 7.33, 7.86, 7.49, 7.39], "2025": [7.78, 8.38, 8.54, 7.61, 6.78, 7.54, 7.94, 7.17, 7.54]}}, "avsG1": {"labels": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT"], "a24": [7.34, 8.25, 7.28, 7.74, 7.24, 7.83, 7.8, 7.74, 7.51, 8.35], "a25": [7.06, 7.96, 7.53, 8.32, 7.11, 7.56, 7.81, 7.62, 7.33, 8.45], "s24": [7.13, 7.68, 7.3, 8.06, 7.4, 7.56, 7.3, 7.84, 7.47, 8.27], "s25": [7.09, 7.8, 7.45, 8.02, 7.37, 7.54, 7.61, 7.79, 7.38, 8.39]}, "avsG2": {"labels": ["ES", "GP", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "a24": [7.71, 8.53, 8.55, 7.18, 7.71, 7.24, 7.69, 7.45, 7.47], "a25": [7.92, 8.31, 8.54, 7.68, 6.91, 7.3, 7.89, 7.32, 7.67], "s24": [7.97, 8.39, 8.64, 7.06, 7.36, 7.45, 8.05, 7.56, 7.34], "s25": [7.63, 8.43, 8.54, 7.54, 6.65, 7.74, 7.99, 7.02, 7.44]}, "aa": {"labels": ["0-10%", "10-20%", "20-30%", "30-40%", "40-50%", "50-60%", "60-70%", "70-80%", "80-90%", "90-100%"], "y2024": [459, 492, 259, 108, 71, 40, 37, 19, 15, 2], "y2025": [496, 542, 288, 134, 72, 47, 34, 32, 16, 4]}, "kdeMinors": [{"year": 2022, "sd": 1.146, "n": 57, "mode": 7.79}, {"year": 2023, "sd": 0.987, "n": 56, "mode": 7.57}, {"year": 2024, "sd": 1.044, "n": 62, "mode": 7.22}, {"year": 2025, "sd": 1.216, "n": 68, "mode": 7.25}], "coursesDist": {"2024": {"n": 1824, "mean": 7.799, "sd": 1.378, "median": 7.947}, "2025": {"n": 1997, "mean": 7.804, "sd": 1.379, "median": 8.0}}};
 
 Chart.defaults.font.family = "'DM Sans', sans-serif";
 Chart.defaults.color = '#241C3D';
@@ -1074,6 +1073,7 @@ const tickHoverPlugin = {
     chart._tickHover = { active: -1, scaleKey: null };
   },
   beforeEvent(chart, args) {
+    if (chart._entering) return; // don't cut short the entrance animation
     const ev = args.event;
     if (ev.type !== 'mousemove' && ev.type !== 'mouseout') return;
     if (ev.type === 'mouseout') { chart._tickHover = { active: -1, scaleKey: null }; chart.setActiveElements([]); chart.update('none'); return; }
@@ -1154,6 +1154,99 @@ const tickHoverPlugin = {
   }
 };
 Chart.register(tickHoverPlugin);
+
+// ---- Scroll-triggered chart entrance animations ----
+// Charts are drawn without animation at load (while off-screen), then replay
+// a type-specific entrance the first time they scroll into view.
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ENTRANCE_MAX_MS = 2600; // longest entrance (incl. delays) before normal animations return
+
+function entranceConfig(chart){
+  const type = chart.config.type;
+  if(type === 'bar'){
+    // Bars rise from the axis in a wave: left-to-right, then dataset by dataset.
+    return { animation:{ duration:700, easing:'easeOutCubic',
+      delay:(c)=> c.type === 'data' ? Math.min(c.dataIndex * 55, 900) + c.datasetIndex * 140 : 0 } };
+  }
+  if(type === 'radar'){
+    // Points burst out from the centre; the 2025 radar follows its 2024 partner.
+    const lag = /2025$/.test(chart.canvas.id) ? 300 : 0;
+    return { animation:{ duration:1100, easing:'easeOutBack', delay:(c)=> c.type === 'data' ? lag : 0 } };
+  }
+  if(type === 'line'){
+    // Progressive draw: each point appears after the previous one, left to right.
+    const n = chart.data.labels.length || 1;
+    const step = 1200 / n;
+    const prevY = (c)=> c.index === 0
+      ? c.chart.chartArea.bottom
+      : c.chart.getDatasetMeta(c.datasetIndex).data[c.index - 1].getProps(['y'], true).y;
+    const delayFor = (flag)=> (c)=>{
+      if(c.type !== 'data' || c[flag]) return 0;
+      c[flag] = true;
+      return c.index * step + c.datasetIndex * 180;
+    };
+    return {
+      animation:{ duration:step },
+      animations:{
+        x:{ type:'number', easing:'linear', duration:step, from:NaN, delay:delayFor('xStarted') },
+        y:{ type:'number', easing:'linear', duration:step, from:prevY, delay:delayFor('yStarted') }
+      }
+    };
+  }
+  return { animation:{ duration:800, easing:'easeOutQuart' } };
+}
+
+function inViewport(el){
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight && r.height > 0;
+}
+
+function playEntrance(chart){
+  if(Chart.getChart(chart.canvas) !== chart) return; // destroyed meanwhile
+  if(!inViewport(chart.canvas)){
+    // Scrolled past (e.g. smooth-scrolling via the sidebar) — wait for the next real view.
+    chart._entrancePending = true;
+    entranceObserver.observe(chart.canvas);
+    return;
+  }
+  const opts = chart.config.options;
+  const cfg = entranceConfig(chart);
+  opts.animation = cfg.animation;
+  if(cfg.animations) opts.animations = cfg.animations;
+  chart._entering = true;
+  chart.canvas.style.opacity = '1';
+  chart.reset();   // snap elements to their start state (bars at axis, radar at centre)
+  chart.update();  // animate to the real values
+  setTimeout(()=>{
+    if(Chart.getChart(chart.canvas) !== chart) return;
+    chart._entering = false;
+    // Gentle default animation for later updates (legend toggles, theme switch).
+    opts.animation = { duration:450, easing:'easeOutQuart' };
+    delete opts.animations;
+  }, ENTRANCE_MAX_MS);
+}
+
+const entranceObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    entranceObserver.unobserve(e.target);
+    const chart = Chart.getChart(e.target);
+    if(!chart || !chart._entrancePending) return;
+    chart._entrancePending = false;
+    setTimeout(()=> playEntrance(chart), 180); // let the card's reveal start first
+  });
+}, {threshold:0.2});
+
+Chart.register({
+  id:'chartEntrance',
+  beforeInit(chart){
+    if(REDUCED_MOTION){ chart.config.options.animation = false; return; }
+    chart.config.options.animation = false; // no off-screen animation at creation
+    chart._entrancePending = true;
+    chart.canvas.style.opacity = '0';
+    entranceObserver.observe(chart.canvas);
+  }
+});
 
 function groupedBar(canvasId, labels, seriesA, seriesB, nameA, nameB, colorA, colorB, nA, nB){
   const ctx = document.getElementById(canvasId);
@@ -1339,6 +1432,15 @@ function gaussPoints(mean, sd, lo, hi, step){
   });
 })();
 
+// ---- Scroll Reveal ----
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+},{threshold:0.08});
+revealEls.forEach(el=> revealObs.observe(el));
+
 // ---- Nav interactivity ----
 const toggle = document.getElementById('menuToggle');
 const sidebar = document.getElementById('sidebar');
@@ -1376,18 +1478,22 @@ function processLogo(){
     const px = d.data;
     for(let i = 0; i < px.length; i += 4){
       const r = px[i], g = px[i+1], b = px[i+2];
-      const brightness = (r + g + b) / 3;
-      if(brightness > 180){
-        px[i] = 0x1a; px[i+1] = 0x13; px[i+2] = 0x33; px[i+3] = 255;
-      } else if(brightness < 140){
-        px[i] = 0xf0; px[i+1] = 0xea; px[i+2] = 0xf8; px[i+3] = 255;
-      } else {
-        const t = (brightness - 140) / (180 - 140);
-        px[i]   = Math.round(0xf0 + (0x1a - 0xf0) * t);
-        px[i+1] = Math.round(0xea + (0x13 - 0xea) * t);
-        px[i+2] = Math.round(0xf8 + (0x33 - 0xf8) * t);
-        px[i+3] = 255;
-      }
+      // Opacity = how far the pixel is from the white background, so the
+      // background becomes fully transparent and anti-aliased edges stay smooth.
+      const a = Math.max(0, Math.min(1, (238 - Math.min(r, g, b)) / 88));
+      if(a === 0){ px[i+3] = 0; continue; }
+      // Recover the ink colour without the white it was blended with.
+      const ir = Math.max(0, (r - 255 * (1 - a)) / a);
+      const ig = Math.max(0, (g - 255 * (1 - a)) / a);
+      const ib = Math.max(0, (b - 255 * (1 - a)) / a);
+      // Dark navy/slate ink turns light so it reads on the dark theme;
+      // the teal and green letters keep their brand colour.
+      const lum = 0.299 * ir + 0.587 * ig + 0.114 * ib;
+      const t = Math.max(0, Math.min(1, (lum - 60) / 50));
+      px[i]   = Math.round(0xf0 + (ir - 0xf0) * t);
+      px[i+1] = Math.round(0xea + (ig - 0xea) * t);
+      px[i+2] = Math.round(0xf8 + (ib - 0xf8) * t);
+      px[i+3] = Math.round(a * 255);
     }
     ctx.putImageData(d, 0, 0);
     ugacDark.src = c.toDataURL();
@@ -1432,11 +1538,11 @@ function applyTheme(theme){
   }
 }
 
-applyTheme(localStorage.getItem('theme') || 'light');
+applyTheme((()=>{ try{ return localStorage.getItem('theme'); }catch(e){ return null; } })() || 'light');
 
 themeToggle.addEventListener('click', ()=>{
   const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', next);
+  try{ localStorage.setItem('theme', next); }catch(e){} // storage blocked (e.g. data: or file previews)
   applyTheme(next);
 });
 
@@ -1579,61 +1685,107 @@ function animateCounters(){
 }
 animateCounters();
 
+// ---- Heatmap numbers: count up + fade in when the table scrolls into view ----
+// Cells appear on a diagonal wave (top-left first) while each value counts up
+// from 0 to its real number. The original text is restored exactly at the end.
+function armHeatmaps(root){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('table.heatmap, table.heatmap-min').forEach(table => {
+    if(table._heatArmed) return;
+    table._heatArmed = true;
+    const items = [];
+    table.querySelectorAll('tbody tr').forEach((tr, row) => {
+      tr.querySelectorAll('td').forEach((td, col) => {
+        const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+        const nums = [];
+        for(let n = walker.nextNode(); n; n = walker.nextNode()){
+          const m = n.nodeValue.match(/^(\s*)(\d+\.\d+)(\s*)$/);
+          if(m) nums.push({node:n, pre:m[1], post:m[3], text:m[2], value:parseFloat(m[2]), dec:m[2].split('.')[1].length});
+        }
+        if(!nums.length) return;
+        nums.forEach(x => x.node.nodeValue = x.pre + (0).toFixed(x.dec) + x.post);
+        td.style.fontVariantNumeric = 'tabular-nums'; // stop digits jiggling while counting
+        td.style.opacity = '0';
+        td.style.transform = 'scale(.85)';
+        items.push({td, nums, delay: Math.min((row + col) * 45, 900)});
+      });
+    });
+    if(!items.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      if(!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      items.forEach(({td, nums, delay}) => {
+        setTimeout(() => {
+          td.style.transition = 'opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1)';
+          td.style.opacity = '1';
+          td.style.transform = 'scale(1)';
+          const start = performance.now(), dur = 850;
+          (function tick(now){
+            const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+            nums.forEach(x => x.node.nodeValue = x.pre + (p < 1 ? (x.value * eased).toFixed(x.dec) : x.text) + x.post);
+            if(p < 1) requestAnimationFrame(tick);
+            else { td.style.removeProperty('transition'); td.style.removeProperty('transform'); }
+          })(start);
+        }, delay);
+      });
+    }, {threshold: 0.15});
+    obs.observe(table);
+  });
+}
+armHeatmaps(document);
+
 // ---- Enhance all existing charts ----
+// Note: write into chart.config.options (the plain object), never chart.options.
+// chart.options is Chart.js's resolver proxy; assigning it back into itself
+// (`chart.options.plugins.tooltip = chart.options.plugins.tooltip`) makes it
+// self-referential and every later write overflows the stack.
+const TOOLTIP_STYLE = {
+  backgroundColor:'rgba(24,16,58,0.95)', titleColor:'#fff', bodyColor:'#e0d8f0',
+  borderColor:'rgba(140,120,220,0.3)', borderWidth:1, cornerRadius:10, padding:12,
+  displayColors:true, usePointStyle:true
+};
 setTimeout(() => {
   Object.values(Chart.instances || {}).forEach(chart => {
-    if(chart.config.type === 'bar'){
-      chart.options.plugins.tooltip = chart.options.plugins.tooltip || {};
-      chart.options.plugins.tooltip.backgroundColor = 'rgba(24,16,58,0.95)';
-      chart.options.plugins.tooltip.titleColor = '#fff';
-      chart.options.plugins.tooltip.bodyColor = '#e0d8f0';
-      chart.options.plugins.tooltip.borderColor = 'rgba(140,120,220,0.3)';
-      chart.options.plugins.tooltip.borderWidth = 1;
-      chart.options.plugins.tooltip.cornerRadius = 10;
-      chart.options.plugins.tooltip.padding = 12;
-      chart.options.plugins.tooltip.titleFont = {weight:'700', size:14};
-      chart.options.plugins.tooltip.bodyFont = {size:13};
-      chart.options.plugins.tooltip.displayColors = true;
-      chart.options.plugins.tooltip.boxWidth = 10;
-      chart.options.plugins.tooltip.boxHeight = 10;
-      chart.options.plugins.tooltip.boxPadding = 4;
-      chart.options.plugins.tooltip.usePointStyle = true;
-      chart.options.plugins.tooltip.callbacks = {
+    const type = chart.config.type;
+    if(type !== 'bar' && type !== 'radar') return;
+    const opts = chart.config.options;
+    opts.plugins = opts.plugins || {};
+    const tooltip = opts.plugins.tooltip = opts.plugins.tooltip || {};
+    Object.assign(tooltip, TOOLTIP_STYLE);
+
+    if(type === 'bar'){
+      Object.assign(tooltip, {
+        titleFont:{weight:'700', size:14}, bodyFont:{size:13},
+        boxWidth:10, boxHeight:10, boxPadding:4
+      });
+      const horizontal = opts.indexAxis === 'y';
+      const valueOf = (c) => horizontal ? c.parsed.x : c.parsed.y;
+      const isDeptChart = chart.canvas.id !== 'chartAA'; // AA histogram's labels are % buckets
+      tooltip.callbacks = {
         title: (items) => {
           if(!items.length) return '';
-          return 'Dept: ' + items[0].label;
+          return isDeptChart ? 'Dept: ' + items[0].label : items[0].label;
         },
         label: (c) => {
           const meta = c.dataset.meta ? c.dataset.meta[c.dataIndex] : null;
-          const val = c.parsed.y.toFixed(2);
-          let label = `${c.dataset.label}: ${val}`;
+          const v = valueOf(c);
+          let label = `${c.dataset.label}: ${Number.isInteger(v) ? v : v.toFixed(2)}`;
           if(meta) label += ` (${meta} courses)`;
           return label;
         },
         afterBody: (items) => {
-          if(items.length >= 2){
-            const diff = items[1].parsed.y - items[0].parsed.y;
+          if(isDeptChart && items.length >= 2){
+            const diff = valueOf(items[1]) - valueOf(items[0]);
             const arrow = diff > 0 ? '+' : '';
             return `\nChange: ${arrow}${diff.toFixed(2)} points`;
           }
           return '';
         }
       };
-      chart.update('none');
     }
-    if(chart.config.type === 'radar'){
-      chart.options.plugins.tooltip = chart.options.plugins.tooltip || {};
-      chart.options.plugins.tooltip.backgroundColor = 'rgba(24,16,58,0.95)';
-      chart.options.plugins.tooltip.titleColor = '#fff';
-      chart.options.plugins.tooltip.bodyColor = '#e0d8f0';
-      chart.options.plugins.tooltip.borderColor = 'rgba(140,120,220,0.3)';
-      chart.options.plugins.tooltip.borderWidth = 1;
-      chart.options.plugins.tooltip.cornerRadius = 10;
-      chart.options.plugins.tooltip.padding = 12;
-      chart.options.plugins.tooltip.displayColors = true;
-      chart.options.plugins.tooltip.usePointStyle = true;
-      chart.update('none');
-    }
+    // Re-resolve options; wait if the chart is mid-entrance so the animation isn't cut short.
+    if(chart._entering) setTimeout(() => chart.update('none'), ENTRANCE_MAX_MS);
+    else chart.update('none');
   });
 }, 200);
 </script>

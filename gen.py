@@ -61,17 +61,17 @@ dept_sd_2025 = [1.210,0.818,1.109,1.122,0.886,0.827,0.783,1.048,0.537,0.968,0.79
 dept_sd_2024 = [1.033,0.936,1.123,1.083,1.194,0.738,0.982,0.980,0.481,0.848,0.742,0.884,0.723,1.310,1.221,0.847,0.755,0.950,1.082]
 
 # minors: dept -> [ [avg,n]|None  for A24,S24,A25,S25 ]
-minors_24_25_order = ["AE","BB","CS","DH","OS","EC","EE","ENT","ES","HSS","MA","MG","MM","PH","Robotics","SysCon","SI"]
+minors_24_25_order = ["AE","BB","CS","DH","DS","EC","EE","ENT","ES","HSS","MA","MG","MM","PH","Robotics","SysCon","SI"]
 minors_24_25 = {
  "AE":[[6.91,8],[6.29,4],[6.23,4],[6.45,4]],
  "BB":[[7.95,4],[8.47,6],[7.56,7],[7.81,4]],
  "CS":[[7.19,5],[5.76,4],[7.52,4],[6.42,4]],
  "DH":[[7.92,4],[8.02,2],[7.65,5],[8.85,4]],
- "OS":[[7.08,2],[7.32,2],[6.88,1],[7.51,2]],
+ "DS":[[7.08,2],[7.32,2],[6.88,1],[7.51,2]],
  "EC":[[5.76,1],None,[5.30,1],None],
- "EE":[[6.54,4],[5.91,5],[6.64,4],None],
+ "EE":[[6.54,4],None,[5.91,5],[6.64,4]],
  "ENT":[[7.65,8],[7.88,9],[8.31,8],[8.25,12]],
- "ES":[[5.80,1],[10.00,1],[8.67,1],None],
+ "ES":[[5.80,1],None,[10.00,1],[8.67,1]],
  "HSS":[[9.06,1],None,[8.08,1],[8.21,3]],
  "MA":[[6.57,2],[7.16,2],[7.21,2],[6.58,2]],
  "MG":[[7.46,4],[5.89,1],[7.25,3],[7.12,2]],
@@ -95,11 +95,11 @@ minors_22_23 = {
  "HSS":[[7.48,2],[8.27,2],[8.60,1],[8.50,1]],
  "MA":[[5.74,2],[6.71,2],[7.44,2],[6.58,2]],
  "MG":[[7.72,2],[7.27,3],[7.80,2],[6.98,1]],
- "MM":[[10.00,2],[8.00,2],None,None],
+ "MM":[[10.00,2],None,[8.00,2],None],
  "PH":[[7.89,2],[7.38,1],[7.46,2],[5.71,1]],
  "Robotics":[None,None,None,None],
  "SysCon":[[6.29,8],[8.04,10],[7.82,9],[7.61,11]],
- "SI":[[7.38,2],[8.27,2],[7.14,2],None],
+ "SI":[None,[7.38,2],[8.27,2],[7.14,2]],
 }
 
 top30_autumn = [["DE6103",96],["DE348",96],["DE334",94],["DE343",91],["EE721",87],["EE789",78],
@@ -117,7 +117,7 @@ overall_g1_order = ["AE","BB","CE","CH","CL","CS","EC","EE","EN","ENT"]
 overall_g1 = {
  "AE":[6.92,7.09,7.26,7.07], "BB":[8.20,8.27,8.04,7.89], "CE":[7.20,7.04,7.28,7.49],
  "CH":[7.65,7.94,7.87,8.17], "CL":[7.03,7.08,7.31,7.24], "CS":[7.57,7.57,7.72,7.55],
- "EC":[7.64,7.72,7.79,7.77], "EE":[7.58,7.75,7.79,7.70], "EN":[7.18,7.13,7.49,7.35],
+ "EC":[None,7.64,7.72,7.77], "EE":[7.58,7.75,7.79,7.70], "EN":[7.18,7.13,7.49,7.35],
  "ENT":[8.70,8.31,8.31,8.40],
 }
 overall_g2_order = ["ES","GP","IDC","IEOR","MA","ME","MG","MM","PH"]
@@ -357,8 +357,7 @@ dept_names = {
     "ENT":"Desai Sethi School of Entrepreneurship",
     "ES":"Environmental Science and Engineering",
     "GP":"Applied Geophysics",
-    "GS":"Earth Sciences",
-    "HS":"Humanities and Social Sciences",
+    "HSS":"Humanities and Social Sciences",
     "IDC":"IDC School of Design",
     "IEOR":"Industrial Engineering and Operations Research",
     "MA":"Mathematics/ASI",
@@ -404,13 +403,16 @@ for i, d in enumerate(dept_sd_order):
 
 minors_all = {}
 for d in minors_24_25_order + minors_22_23_order:
-    entries = []
-    if d in minors_24_25:
-        entries.extend(minors_24_25[d])
-    if d in minors_22_23:
-        entries.extend(minors_22_23[d])
-    if entries:
+    # Chronological: Autumn 2022 ... Spring 2025 (8 slots, None where no data).
+    entries = list(minors_22_23.get(d, [None]*4)) + list(minors_24_25.get(d, [None]*4))
+    if any(entries):
         minors_all[d] = entries
+
+# The report's charts call Humanities "HS" but its minors data calls it "HSS".
+# On the dashboard use HSS everywhere so all of its data shows on one card.
+for _tbl in (elec_all, elec_sd_all, dept_sd_all):
+    if "HS" in _tbl:
+        _tbl["HSS"] = _tbl.pop("HS")
 
 dept_page_data = {
     "deptNames": dept_names,

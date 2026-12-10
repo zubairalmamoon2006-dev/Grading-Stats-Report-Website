@@ -23,6 +23,7 @@
 </script>
 <style>
 :root{
+  --hover-text:#5B3FBF; --hover-glow:rgba(91,63,191,0.22); /* heading/bold hover: deep violet */
   --cream:#FDF6D9; --cream-deep:#FBEFAF;
   --pink:#FFC7C7; --pink-deep:#FF9E9E; --pink-pale:#FFE7E7;
   --blue:#BFE6FB; --blue-deep:#8FCBEF; --blue-pale:#E6F6FE;
@@ -33,6 +34,7 @@
   --shadow-lift: 0 14px 34px rgba(36,28,61,0.14);
 }
 [data-theme="dark"]{
+  --hover-text:#FFE38A; --hover-glow:rgba(255,227,138,0.35); /* heading/bold hover: warm gold */
   --cream:#0f0a24;
   --cream-deep:#1a1240;
   --pink:#6b2f4a;
@@ -133,10 +135,10 @@ body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4a3d80;}
 
 h1,h2,h3,h4{font-family:'Outfit',system-ui,sans-serif; margin:0; letter-spacing:.2px; transition:color .15s ease, text-shadow .15s ease;}
-h1:hover,h2:hover,h3:hover,h4:hover{color:var(--pink-deep); text-shadow:0 2px 8px rgba(255,158,158,0.3);}
+h1:hover,h2:hover,h3:hover,h4:hover{color:var(--hover-text); text-shadow:0 2px 10px var(--hover-glow);}
 p{line-height:1.6;} a{color:inherit;}
 b{transition:color .15s ease, text-shadow .15s ease; cursor:default;}
-b:hover{color:var(--pink-deep); text-shadow:0 1px 6px rgba(255,158,158,0.25);}
+b:hover{color:var(--hover-text); text-shadow:0 1px 6px var(--hover-glow);}
 
 .container{max-width:1100px; margin:0 auto; padding:36px 32px 80px; position:relative; z-index:1;}
 .dept-layout{display:flex; gap:24px; align-items:flex-start;}
@@ -254,6 +256,8 @@ canvas{max-width:100%;}
 .logo-dark{display:none;}
 [data-theme="dark"] .logo-light{display:none;}
 [data-theme="dark"] .logo-dark{display:block;}
+[data-theme="dark"] .logo-ugac img{mix-blend-mode:normal; filter:none;} /* transparent logo blends with the dark background */
+[data-theme="dark"] .dav-name{color:#ece6fa !important;} /* brighter team name on dark (overrides inline ink-soft) */
 @media(max-width:700px){.logo-corner img{height:38px; mix-blend-mode:normal;} .dav-name{display:none!important;} .logo-dav{right:130px;}}
 
 /* ---------- PAGE ENTRANCE ---------- */
@@ -422,7 +426,7 @@ canvas{max-width:100%;}
 </div>
 
 <script>
-const DEPT_DATA = {"deptNames": {"AE": "Aerospace Engineering", "BB": "Biosciences and Bioengineering", "CE": "Civil Engineering", "CH": "Chemistry", "CL": "Chemical Engineering", "CS": "Computer Science and Engineering", "EC": "Economics", "EE": "Electrical Engineering", "EN": "Energy Science and Engineering", "ENT": "Desai Sethi School of Entrepreneurship", "ES": "Environmental Science and Engineering", "GP": "Applied Geophysics", "GS": "Earth Sciences", "HS": "Humanities and Social Sciences", "IDC": "IDC School of Design", "IEOR": "Industrial Engineering and Operations Research", "MA": "Mathematics/ASI", "ME": "Mechanical Engineering", "MG": "Shailesh J. Mehta School of Management", "MM": "Metallurgical Engineering and Materials Science", "PH": "Physics"}, "allDepts": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "GS", "HS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "overall": {"AE": [6.92, 7.09, 7.26, 7.07], "BB": [8.2, 8.27, 8.04, 7.89], "CE": [7.2, 7.04, 7.28, 7.49], "CH": [7.65, 7.94, 7.87, 8.17], "CL": [7.03, 7.08, 7.31, 7.24], "CS": [7.57, 7.57, 7.72, 7.55], "EC": [7.64, 7.72, 7.79, 7.77], "EE": [7.58, 7.75, 7.79, 7.7], "EN": [7.18, 7.13, 7.49, 7.35], "ENT": [8.7, 8.31, 8.31, 8.4], "ES": [7.75, 7.71, 7.83, 7.78], "GP": [8.09, 7.88, 8.44, 8.38], "IDC": [8.2, 8.67, 8.61, 8.54], "IEOR": [7.22, 7.09, 7.15, 7.61], "MA": [6.67, 6.73, 7.54, 6.78], "ME": [7.61, 7.49, 7.33, 7.54], "MG": [7.77, 7.84, 7.86, 7.94], "MM": [7.19, 7.34, 7.49, 7.17], "PH": [7.46, 7.61, 7.39, 7.54]}, "overallYears": [2022, 2023, 2024, 2025], "avs": {"AE": [7.34, 7.06, 7.13, 7.09], "BB": [8.25, 7.96, 7.68, 7.8], "CE": [7.28, 7.53, 7.3, 7.45], "CH": [7.74, 8.32, 8.06, 8.02], "CL": [7.24, 7.11, 7.4, 7.37], "CS": [7.83, 7.56, 7.56, 7.54], "EC": [7.8, 7.81, 7.3, 7.61], "EE": [7.74, 7.62, 7.84, 7.79], "EN": [7.51, 7.33, 7.47, 7.38], "ENT": [8.35, 8.45, 8.27, 8.39], "ES": [7.71, 7.92, 7.97, 7.63], "GP": [8.53, 8.31, 8.39, 8.43], "IDC": [8.55, 8.54, 8.64, 8.54], "IEOR": [7.18, 7.68, 7.06, 7.54], "MA": [7.71, 6.91, 7.36, 6.65], "ME": [7.24, 7.3, 7.45, 7.74], "MG": [7.69, 7.89, 8.05, 7.99], "MM": [7.45, 7.32, 7.56, 7.02], "PH": [7.47, 7.67, 7.34, 7.44]}, "electives": {"AE": {"autumn": [[7.21, 33], [6.63, 31]], "spring": [[6.85, 26], [7.02, 34]]}, "BB": {"autumn": [[8.2, 29], [8.42, 28]], "spring": [[7.8, 22], [7.96, 26]]}, "CE": {"autumn": [[7.55, 46], [7.73, 49]], "spring": [[7.52, 35], [7.78, 43]]}, "CH": {"autumn": [[7.99, 31], [7.99, 31]], "spring": [[7.61, 32], [7.81, 35]]}, "CL": {"autumn": [[6.98, 29], [7.57, 27]], "spring": [[7.18, 14], [7.13, 22]]}, "CS": {"autumn": [[8.29, 29], [7.73, 39]], "spring": [[7.52, 27], [7.45, 39]]}, "EC": {"autumn": [[7.78, 13], [7.85, 16]], "spring": [[7.41, 11], [7.55, 14]]}, "EE": {"autumn": [[7.49, 51], [7.83, 54]], "spring": [[7.85, 44], [7.86, 54]]}, "EN": {"autumn": [[7.32, 22], [7.55, 26]], "spring": [[7.65, 19], [7.38, 22]]}, "ENT": {"autumn": [[8.29, 10], [8.48, 9]], "spring": [[8.37, 11], [8.54, 14]]}, "ES": {"autumn": [[7.31, 22], [7.6, 22]], "spring": [[8.23, 19], [8.19, 23]]}, "GP": {"autumn": [[8.9, 47], [8.45, 42]], "spring": [[8.44, 36], [8.48, 37]]}, "HS": {"autumn": [[8.5, 40], [8.15, 38]], "spring": [[8.41, 21], [7.65, 33]]}, "IDC": {"autumn": [[8.4, 80], [8.68, 92]], "spring": [[8.64, 60], [8.54, 72]]}, "IEOR": {"autumn": [[7.75, 13], [7.61, 13]], "spring": [[7.45, 7], [7.17, 11]]}, "MA": {"autumn": [[7.86, 41], [7.59, 39]], "spring": [[7.1, 30], [7.62, 39]]}, "ME": {"autumn": [[7.45, 38], [7.18, 34]], "spring": [[7.75, 34], [7.63, 42]]}, "MG": {"autumn": [[7.93, 53], [8.03, 47]], "spring": [[8.33, 39], [7.42, 37]]}, "MM": {"autumn": [[8.08, 34], [7.57, 41]], "spring": [[7.89, 24], [7.61, 39]]}, "PH": {"autumn": [[7.65, 25], [7.85, 29]], "spring": [[7.78, 25], [8.04, 29]]}}, "elecSD": {"AE": {"y2025": 1.263, "y2024": 1.087}, "BB": {"y2025": 0.814, "y2024": 0.979}, "CE": {"y2025": 0.807, "y2024": 0.979}, "CH": {"y2025": 1.098, "y2024": 1.111}, "CL": {"y2025": 1.182, "y2024": 1.12}, "CS": {"y2025": 0.904, "y2024": 0.887}, "EC": {"y2025": 0.728, "y2024": 0.668}, "EE": {"y2025": 0.809, "y2024": 0.973}, "EN": {"y2025": 0.979, "y2024": 1.017}, "ENT": {"y2025": 0.469, "y2024": 0.457}, "ES": {"y2025": 0.92, "y2024": 0.828}, "GP": {"y2025": 0.79, "y2024": 0.742}, "HS": {"y2025": 1.061, "y2024": 0.878}, "IDC": {"y2025": 0.625, "y2024": 0.726}, "IEOR": {"y2025": 1.195, "y2024": 1.363}, "MA": {"y2025": 1.044, "y2024": 1.053}, "ME": {"y2025": 0.984, "y2024": 0.867}, "MG": {"y2025": 0.585, "y2024": 0.725}, "MM": {"y2025": 1.131, "y2024": 0.991}, "PH": {"y2025": 1.018, "y2024": 1.154}}, "deptSD": {"AE": {"y2025": 1.21, "y2024": 1.033}, "CE": {"y2025": 0.818, "y2024": 0.936}, "CH": {"y2025": 1.109, "y2024": 1.123}, "CL": {"y2025": 1.122, "y2024": 1.083}, "CS": {"y2025": 0.886, "y2024": 1.194}, "EC": {"y2025": 0.827, "y2024": 0.738}, "EE": {"y2025": 0.783, "y2024": 0.982}, "EN": {"y2025": 1.048, "y2024": 0.98}, "ENT": {"y2025": 0.537, "y2024": 0.481}, "ES": {"y2025": 0.968, "y2024": 0.848}, "GP": {"y2025": 0.79, "y2024": 0.742}, "HS": {"y2025": 1.058, "y2024": 0.884}, "IDC": {"y2025": 0.623, "y2024": 0.723}, "IEOR": {"y2025": 1.177, "y2024": 1.31}, "MA": {"y2025": 1.047, "y2024": 1.221}, "ME": {"y2025": 0.953, "y2024": 0.847}, "MG": {"y2025": 0.61, "y2024": 0.755}, "MM": {"y2025": 1.103, "y2024": 0.95}, "PH": {"y2025": 1.073, "y2024": 1.082}}, "minors": {"AE": [[6.91, 8], [6.29, 4], [6.23, 4], [6.45, 4], [5.58, 7], [5.08, 6], [5.54, 8], [5.32, 5]], "BB": [[7.95, 4], [8.47, 6], [7.56, 7], [7.81, 4], [7.13, 5], [9.06, 5], [7.64, 6], [8.12, 5]], "CS": [[7.19, 5], [5.76, 4], [7.52, 4], [6.42, 4], [7.14, 3], [6.91, 3], [6.48, 3], [7.04, 4]], "DH": [[7.92, 4], [8.02, 2], [7.65, 5], [8.85, 4], [9.0, 2], [6.0, 3], [8.74, 3], [7.16, 4]], "OS": [[7.08, 2], [7.32, 2], [6.88, 1], [7.51, 2]], "EC": [[5.76, 1], null, [5.3, 1], null, null, null, null, null], "EE": [[6.54, 4], [5.91, 5], [6.64, 4], null, [7.63, 2], [6.63, 3], [7.19, 2], [6.13, 3]], "ENT": [[7.65, 8], [7.88, 9], [8.31, 8], [8.25, 12], [8.27, 3], [7.38, 3], [8.43, 4], [7.65, 5]], "ES": [[5.8, 1], [10.0, 1], [8.67, 1], null, [8.88, 2], [8.0, 1], [8.65, 2], [7.17, 2]], "HSS": [[9.06, 1], null, [8.08, 1], [8.21, 3], [7.48, 2], [8.27, 2], [8.6, 1], [8.5, 1]], "MA": [[6.57, 2], [7.16, 2], [7.21, 2], [6.58, 2], [5.74, 2], [6.71, 2], [7.44, 2], [6.58, 2]], "MG": [[7.46, 4], [5.89, 1], [7.25, 3], [7.12, 2], [7.72, 2], [7.27, 3], [7.8, 2], [6.98, 1]], "MM": [null, null, null, [8.0, 1], [10.0, 2], [8.0, 2], null, null], "PH": [[7.67, 2], [7.27, 1], [6.97, 2], [5.96, 2], [7.89, 2], [7.38, 1], [7.46, 2], [5.71, 1]], "Robotics": [[6.53, 4], null, [5.02, 2], [7.61, 3], null, null, null, null], "SysCon": [[7.12, 9], [7.17, 3], [7.85, 10], [8.06, 7], [6.29, 8], [8.04, 10], [7.82, 9], [7.61, 11]], "SI": [[7.38, 2], [8.27, 2], [8.76, 2], [8.19, 2], [7.38, 2], [8.27, 2], [7.14, 2], null], "DS": [[8.21, 1], [7.29, 1], [7.82, 1], [6.79, 2]]}, "apDist": {"AE": [13.91, 12.14, 7.66, 12.39], "BB": [50.3, 34.13, 68.63, 47.27], "CE": [17.57, 23.46, 20.46, 21.86], "CH": [45.56, 23.92, 22.55, 27.23], "CL": [28.14, 21.58, 27.46, 38.25], "CS": [40.04, 37.64, 45.91, 35.02], "EE": [29.0, 21.32, 27.4, 27.32], "EN": [0.0, 7.63, 0.0, 10.94], "ENT": [50.44, 72.57, 76.02, 69.08], "ES": [0.0, 3.43, 20.16, 16.75], "IDC": [0.0, 0.0, 5.34, 4.88], "IEOR": [9.88, 26.39, 13.85, 13.79], "MA": [49.69, 50.73, 37.8, 29.61], "ME": [24.82, 23.79, 16.44, 12.77], "MG": [11.98, 3.64, 4.34, 7.83], "MM": [17.7, 19.82, 23.89, 33.58], "PH": [26.15, 17.45, 22.16, 19.82]}, "apYears": [2022, 2023, 2024, 2025], "freshie": {"BB101": [8.2, 8.3, 7.86], "CH111": [6.5, 6.79, 6.75], "CH117": [9.46, 9.6, 9.54], "CS101": [7.57, 7.59, 7.28], "MA105": [6.52, 8.08, 6.77], "MA110": [6.31, 7.25, 6.24], "MS101": [8.53, 8.66, 8.53], "PH110": [7.48, 7.02, 6.91], "PH117": [8.2, 7.92, 8.37]}, "freshieCourses": ["BB101", "CH111", "CH117", "CS101", "MA105", "MA110", "MS101", "PH110", "PH117"], "freshieYears": [2023, 2024, 2025], "soph": {"AE": [7.21, 7.27], "CE": [7.08, 7.37], "CL": [7.07, 7.01], "CS": [7.23, 7.22], "EE": [7.56, 7.4], "EN": [7.31, 6.78], "EP": [6.96, 7.02], "ES": [7.66, 7.86], "IEOR": [null, 8.33], "ME": [7.44, 7.34], "MM": [7.44, 7.03]}, "third": {"AE": [7.35, 7.42], "CE": [7.15, 7.48], "CL": [7.12, 6.95], "CS": [7.3, 7.28], "EE": [7.62, 7.55], "EN": [7.38, 7.1], "EP": [7.02, 7.05], "ES": [7.72, 7.92], "IEOR": [null, null], "ME": [7.25, 7.41], "MM": [7.51, 7.18]}};
+const DEPT_DATA = {"deptNames": {"AE": "Aerospace Engineering", "BB": "Biosciences and Bioengineering", "CE": "Civil Engineering", "CH": "Chemistry", "CL": "Chemical Engineering", "CS": "Computer Science and Engineering", "EC": "Economics", "EE": "Electrical Engineering", "EN": "Energy Science and Engineering", "ENT": "Desai Sethi School of Entrepreneurship", "ES": "Environmental Science and Engineering", "GP": "Applied Geophysics", "HSS": "Humanities and Social Sciences", "IDC": "IDC School of Design", "IEOR": "Industrial Engineering and Operations Research", "MA": "Mathematics/ASI", "ME": "Mechanical Engineering", "MG": "Shailesh J. Mehta School of Management", "MM": "Metallurgical Engineering and Materials Science", "PH": "Physics"}, "allDepts": ["AE", "BB", "CE", "CH", "CL", "CS", "EC", "EE", "EN", "ENT", "ES", "GP", "HSS", "IDC", "IEOR", "MA", "ME", "MG", "MM", "PH"], "overall": {"AE": [6.92, 7.09, 7.26, 7.07], "BB": [8.2, 8.27, 8.04, 7.89], "CE": [7.2, 7.04, 7.28, 7.49], "CH": [7.65, 7.94, 7.87, 8.17], "CL": [7.03, 7.08, 7.31, 7.24], "CS": [7.57, 7.57, 7.72, 7.55], "EC": [null, 7.64, 7.72, 7.77], "EE": [7.58, 7.75, 7.79, 7.7], "EN": [7.18, 7.13, 7.49, 7.35], "ENT": [8.7, 8.31, 8.31, 8.4], "ES": [7.75, 7.71, 7.83, 7.78], "GP": [8.09, 7.88, 8.44, 8.38], "IDC": [8.2, 8.67, 8.61, 8.54], "IEOR": [7.22, 7.09, 7.15, 7.61], "MA": [6.67, 6.73, 7.54, 6.78], "ME": [7.61, 7.49, 7.33, 7.54], "MG": [7.77, 7.84, 7.86, 7.94], "MM": [7.19, 7.34, 7.49, 7.17], "PH": [7.46, 7.61, 7.39, 7.54]}, "overallYears": [2022, 2023, 2024, 2025], "avs": {"AE": [7.34, 7.06, 7.13, 7.09], "BB": [8.25, 7.96, 7.68, 7.8], "CE": [7.28, 7.53, 7.3, 7.45], "CH": [7.74, 8.32, 8.06, 8.02], "CL": [7.24, 7.11, 7.4, 7.37], "CS": [7.83, 7.56, 7.56, 7.54], "EC": [7.8, 7.81, 7.3, 7.61], "EE": [7.74, 7.62, 7.84, 7.79], "EN": [7.51, 7.33, 7.47, 7.38], "ENT": [8.35, 8.45, 8.27, 8.39], "ES": [7.71, 7.92, 7.97, 7.63], "GP": [8.53, 8.31, 8.39, 8.43], "IDC": [8.55, 8.54, 8.64, 8.54], "IEOR": [7.18, 7.68, 7.06, 7.54], "MA": [7.71, 6.91, 7.36, 6.65], "ME": [7.24, 7.3, 7.45, 7.74], "MG": [7.69, 7.89, 8.05, 7.99], "MM": [7.45, 7.32, 7.56, 7.02], "PH": [7.47, 7.67, 7.34, 7.44]}, "electives": {"AE": {"autumn": [[7.21, 33], [6.63, 31]], "spring": [[6.85, 26], [7.02, 34]]}, "BB": {"autumn": [[8.2, 29], [8.42, 28]], "spring": [[7.8, 22], [7.96, 26]]}, "CE": {"autumn": [[7.55, 46], [7.73, 49]], "spring": [[7.52, 35], [7.78, 43]]}, "CH": {"autumn": [[7.99, 31], [7.99, 31]], "spring": [[7.61, 32], [7.81, 35]]}, "CL": {"autumn": [[6.98, 29], [7.57, 27]], "spring": [[7.18, 14], [7.13, 22]]}, "CS": {"autumn": [[8.29, 29], [7.73, 39]], "spring": [[7.52, 27], [7.45, 39]]}, "EC": {"autumn": [[7.78, 13], [7.85, 16]], "spring": [[7.41, 11], [7.55, 14]]}, "EE": {"autumn": [[7.49, 51], [7.83, 54]], "spring": [[7.85, 44], [7.86, 54]]}, "EN": {"autumn": [[7.32, 22], [7.55, 26]], "spring": [[7.65, 19], [7.38, 22]]}, "ENT": {"autumn": [[8.29, 10], [8.48, 9]], "spring": [[8.37, 11], [8.54, 14]]}, "ES": {"autumn": [[7.31, 22], [7.6, 22]], "spring": [[8.23, 19], [8.19, 23]]}, "GP": {"autumn": [[8.9, 47], [8.45, 42]], "spring": [[8.44, 36], [8.48, 37]]}, "IDC": {"autumn": [[8.4, 80], [8.68, 92]], "spring": [[8.64, 60], [8.54, 72]]}, "IEOR": {"autumn": [[7.75, 13], [7.61, 13]], "spring": [[7.45, 7], [7.17, 11]]}, "MA": {"autumn": [[7.86, 41], [7.59, 39]], "spring": [[7.1, 30], [7.62, 39]]}, "ME": {"autumn": [[7.45, 38], [7.18, 34]], "spring": [[7.75, 34], [7.63, 42]]}, "MG": {"autumn": [[7.93, 53], [8.03, 47]], "spring": [[8.33, 39], [7.42, 37]]}, "MM": {"autumn": [[8.08, 34], [7.57, 41]], "spring": [[7.89, 24], [7.61, 39]]}, "PH": {"autumn": [[7.65, 25], [7.85, 29]], "spring": [[7.78, 25], [8.04, 29]]}, "HSS": {"autumn": [[8.5, 40], [8.15, 38]], "spring": [[8.41, 21], [7.65, 33]]}}, "elecSD": {"AE": {"y2025": 1.263, "y2024": 1.087}, "BB": {"y2025": 0.814, "y2024": 0.979}, "CE": {"y2025": 0.807, "y2024": 0.979}, "CH": {"y2025": 1.098, "y2024": 1.111}, "CL": {"y2025": 1.182, "y2024": 1.12}, "CS": {"y2025": 0.904, "y2024": 0.887}, "EC": {"y2025": 0.728, "y2024": 0.668}, "EE": {"y2025": 0.809, "y2024": 0.973}, "EN": {"y2025": 0.979, "y2024": 1.017}, "ENT": {"y2025": 0.469, "y2024": 0.457}, "ES": {"y2025": 0.92, "y2024": 0.828}, "GP": {"y2025": 0.79, "y2024": 0.742}, "IDC": {"y2025": 0.625, "y2024": 0.726}, "IEOR": {"y2025": 1.195, "y2024": 1.363}, "MA": {"y2025": 1.044, "y2024": 1.053}, "ME": {"y2025": 0.984, "y2024": 0.867}, "MG": {"y2025": 0.585, "y2024": 0.725}, "MM": {"y2025": 1.131, "y2024": 0.991}, "PH": {"y2025": 1.018, "y2024": 1.154}, "HSS": {"y2025": 1.061, "y2024": 0.878}}, "deptSD": {"AE": {"y2025": 1.21, "y2024": 1.033}, "CE": {"y2025": 0.818, "y2024": 0.936}, "CH": {"y2025": 1.109, "y2024": 1.123}, "CL": {"y2025": 1.122, "y2024": 1.083}, "CS": {"y2025": 0.886, "y2024": 1.194}, "EC": {"y2025": 0.827, "y2024": 0.738}, "EE": {"y2025": 0.783, "y2024": 0.982}, "EN": {"y2025": 1.048, "y2024": 0.98}, "ENT": {"y2025": 0.537, "y2024": 0.481}, "ES": {"y2025": 0.968, "y2024": 0.848}, "GP": {"y2025": 0.79, "y2024": 0.742}, "IDC": {"y2025": 0.623, "y2024": 0.723}, "IEOR": {"y2025": 1.177, "y2024": 1.31}, "MA": {"y2025": 1.047, "y2024": 1.221}, "ME": {"y2025": 0.953, "y2024": 0.847}, "MG": {"y2025": 0.61, "y2024": 0.755}, "MM": {"y2025": 1.103, "y2024": 0.95}, "PH": {"y2025": 1.073, "y2024": 1.082}, "HSS": {"y2025": 1.058, "y2024": 0.884}}, "minors": {"AE": [[5.58, 7], [5.08, 6], [5.54, 8], [5.32, 5], [6.91, 8], [6.29, 4], [6.23, 4], [6.45, 4]], "BB": [[7.13, 5], [9.06, 5], [7.64, 6], [8.12, 5], [7.95, 4], [8.47, 6], [7.56, 7], [7.81, 4]], "CS": [[7.14, 3], [6.91, 3], [6.48, 3], [7.04, 4], [7.19, 5], [5.76, 4], [7.52, 4], [6.42, 4]], "DH": [[9.0, 2], [6.0, 3], [8.74, 3], [7.16, 4], [7.92, 4], [8.02, 2], [7.65, 5], [8.85, 4]], "DS": [[8.21, 1], [7.29, 1], [7.82, 1], [6.79, 2], [7.08, 2], [7.32, 2], [6.88, 1], [7.51, 2]], "EC": [null, null, null, null, [5.76, 1], null, [5.3, 1], null], "EE": [[7.63, 2], [6.63, 3], [7.19, 2], [6.13, 3], [6.54, 4], null, [5.91, 5], [6.64, 4]], "ENT": [[8.27, 3], [7.38, 3], [8.43, 4], [7.65, 5], [7.65, 8], [7.88, 9], [8.31, 8], [8.25, 12]], "ES": [[8.88, 2], [8.0, 1], [8.65, 2], [7.17, 2], [5.8, 1], null, [10.0, 1], [8.67, 1]], "HSS": [[7.48, 2], [8.27, 2], [8.6, 1], [8.5, 1], [9.06, 1], null, [8.08, 1], [8.21, 3]], "MA": [[5.74, 2], [6.71, 2], [7.44, 2], [6.58, 2], [6.57, 2], [7.16, 2], [7.21, 2], [6.58, 2]], "MG": [[7.72, 2], [7.27, 3], [7.8, 2], [6.98, 1], [7.46, 4], [5.89, 1], [7.25, 3], [7.12, 2]], "MM": [[10.0, 2], null, [8.0, 2], null, null, null, null, [8.0, 1]], "PH": [[7.89, 2], [7.38, 1], [7.46, 2], [5.71, 1], [7.67, 2], [7.27, 1], [6.97, 2], [5.96, 2]], "Robotics": [null, null, null, null, [6.53, 4], null, [5.02, 2], [7.61, 3]], "SysCon": [[6.29, 8], [8.04, 10], [7.82, 9], [7.61, 11], [7.12, 9], [7.17, 3], [7.85, 10], [8.06, 7]], "SI": [null, [7.38, 2], [8.27, 2], [7.14, 2], [7.38, 2], [8.27, 2], [8.76, 2], [8.19, 2]]}, "apDist": {"AE": [13.91, 12.14, 7.66, 12.39], "BB": [50.3, 34.13, 68.63, 47.27], "CE": [17.57, 23.46, 20.46, 21.86], "CH": [45.56, 23.92, 22.55, 27.23], "CL": [28.14, 21.58, 27.46, 38.25], "CS": [40.04, 37.64, 45.91, 35.02], "EE": [29.0, 21.32, 27.4, 27.32], "EN": [0.0, 7.63, 0.0, 10.94], "ENT": [50.44, 72.57, 76.02, 69.08], "ES": [0.0, 3.43, 20.16, 16.75], "IDC": [0.0, 0.0, 5.34, 4.88], "IEOR": [9.88, 26.39, 13.85, 13.79], "MA": [49.69, 50.73, 37.8, 29.61], "ME": [24.82, 23.79, 16.44, 12.77], "MG": [11.98, 3.64, 4.34, 7.83], "MM": [17.7, 19.82, 23.89, 33.58], "PH": [26.15, 17.45, 22.16, 19.82]}, "apYears": [2022, 2023, 2024, 2025], "freshie": {"BB101": [8.2, 8.3, 7.86], "CH111": [6.5, 6.79, 6.75], "CH117": [9.46, 9.6, 9.54], "CS101": [7.57, 7.59, 7.28], "MA105": [6.52, 8.08, 6.77], "MA110": [6.31, 7.25, 6.24], "MS101": [8.53, 8.66, 8.53], "PH110": [7.48, 7.02, 6.91], "PH117": [8.2, 7.92, 8.37]}, "freshieCourses": ["BB101", "CH111", "CH117", "CS101", "MA105", "MA110", "MS101", "PH110", "PH117"], "freshieYears": [2023, 2024, 2025], "soph": {"AE": [7.21, 7.27], "CE": [7.08, 7.37], "CL": [7.07, 7.01], "CS": [7.23, 7.22], "EE": [7.56, 7.4], "EN": [7.31, 6.78], "EP": [6.96, 7.02], "ES": [7.66, 7.86], "IEOR": [null, 8.33], "ME": [7.44, 7.34], "MM": [7.44, 7.03]}, "third": {"AE": [7.35, 7.42], "CE": [7.15, 7.48], "CL": [7.12, 6.95], "CS": [7.3, 7.28], "EE": [7.62, 7.55], "EN": [7.38, 7.1], "EP": [7.02, 7.05], "ES": [7.72, 7.92], "IEOR": [null, null], "ME": [7.25, 7.41], "MM": [7.51, 7.18]}};
 
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.color = '#241C3D';
@@ -436,6 +440,7 @@ const tickHoverPlugin = {
   id: 'tickHover',
   afterInit(chart) { chart._tickHover = { active: -1, scaleKey: null }; },
   beforeEvent(chart, args) {
+    if (chart._entering) return; // don't cut short the entrance animation
     const ev = args.event;
     if (ev.type !== 'mousemove' && ev.type !== 'mouseout') return;
     if (ev.type === 'mouseout') { chart._tickHover = { active: -1, scaleKey: null }; chart.update('none'); return; }
@@ -488,6 +493,70 @@ const tickHoverPlugin = {
 };
 Chart.register(tickHoverPlugin);
 
+// ---- Scroll-triggered chart entrance animations ----
+// Charts are drawn without animation when created, then replay a bar-wave
+// entrance the first time they scroll into view (again after each dept switch).
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ENTRANCE_MAX_MS = 2000; // longest entrance (incl. delays) before normal animations return
+
+function entranceConfig(chart){
+  if(chart.config.type === 'bar'){
+    return { animation:{ duration:700, easing:'easeOutCubic',
+      delay:(c)=> c.type === 'data' ? Math.min(c.dataIndex * 90, 900) + c.datasetIndex * 140 : 0 } };
+  }
+  return { animation:{ duration:800, easing:'easeOutQuart' } };
+}
+
+function inViewport(el){
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight && r.height > 0;
+}
+
+function playEntrance(chart){
+  if(Chart.getChart(chart.canvas) !== chart) return; // destroyed meanwhile (dept switched)
+  if(!inViewport(chart.canvas)){
+    // Scrolled past (e.g. smooth-scrolling via the section nav) — wait for the next real view.
+    chart._entrancePending = true;
+    entranceObserver.observe(chart.canvas);
+    return;
+  }
+  const opts = chart.config.options;
+  opts.animation = entranceConfig(chart).animation;
+  chart._entering = true;
+  chart.canvas.style.opacity = '1';
+  chart.reset();   // bars snap to the axis
+  chart.update();  // then grow to their values
+  setTimeout(()=>{
+    if(Chart.getChart(chart.canvas) !== chart) return;
+    chart._entering = false;
+    opts.animation = { duration:450, easing:'easeOutQuart' };
+  }, ENTRANCE_MAX_MS);
+}
+
+const entranceObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    entranceObserver.unobserve(e.target);
+    const chart = Chart.getChart(e.target);
+    if(!chart || !chart._entrancePending) return;
+    chart._entrancePending = false;
+    setTimeout(()=> playEntrance(chart), 180);
+  });
+}, {threshold:0.2});
+
+Chart.register({
+  id:'chartEntrance',
+  beforeInit(chart){
+    chart.config.options.animation = false; // no animation at creation
+    if(REDUCED_MOTION) return;
+    chart._entrancePending = true;
+    chart.canvas.style.transition = 'opacity .25s ease';
+    chart.canvas.style.opacity = '0';
+    entranceObserver.unobserve(chart.canvas); // canvases are reused per dept; re-arm
+    entranceObserver.observe(chart.canvas);
+  }
+});
+
 let activeCharts = [];
 
 function destroyCharts(){ activeCharts.forEach(c => c.destroy()); activeCharts = []; }
@@ -524,6 +593,54 @@ function buildDeptGrid(){
   });
 }
 
+// ---- Heatmap numbers: count up + fade in when the table scrolls into view ----
+// Cells appear on a diagonal wave (top-left first) while each value counts up
+// from 0 to its real number. The original text is restored exactly at the end.
+function armHeatmaps(root){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('table.heatmap, table.heatmap-min').forEach(table => {
+    if(table._heatArmed) return;
+    table._heatArmed = true;
+    const items = [];
+    table.querySelectorAll('tbody tr').forEach((tr, row) => {
+      tr.querySelectorAll('td').forEach((td, col) => {
+        const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+        const nums = [];
+        for(let n = walker.nextNode(); n; n = walker.nextNode()){
+          const m = n.nodeValue.match(/^(\s*)(\d+\.\d+)(\s*)$/);
+          if(m) nums.push({node:n, pre:m[1], post:m[3], text:m[2], value:parseFloat(m[2]), dec:m[2].split('.')[1].length});
+        }
+        if(!nums.length) return;
+        nums.forEach(x => x.node.nodeValue = x.pre + (0).toFixed(x.dec) + x.post);
+        td.style.fontVariantNumeric = 'tabular-nums'; // stop digits jiggling while counting
+        td.style.opacity = '0';
+        td.style.transform = 'scale(.85)';
+        items.push({td, nums, delay: Math.min((row + col) * 45, 900)});
+      });
+    });
+    if(!items.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      if(!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      items.forEach(({td, nums, delay}) => {
+        setTimeout(() => {
+          td.style.transition = 'opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1)';
+          td.style.opacity = '1';
+          td.style.transform = 'scale(1)';
+          const start = performance.now(), dur = 850;
+          (function tick(now){
+            const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+            nums.forEach(x => x.node.nodeValue = x.pre + (p < 1 ? (x.value * eased).toFixed(x.dec) : x.text) + x.post);
+            if(p < 1) requestAnimationFrame(tick);
+            else { td.style.removeProperty('transition'); td.style.removeProperty('transform'); }
+          })(start);
+        }, delay);
+      });
+    }, {threshold: 0.15});
+    obs.observe(table);
+  });
+}
+
 function selectDept(abbr){
   document.querySelectorAll('.dept-card').forEach(c => c.classList.toggle('selected', c.dataset.dept===abbr));
   const ph = document.getElementById('placeholder');
@@ -532,6 +649,7 @@ function selectDept(abbr){
   document.getElementById('sectionNav').classList.add('visible');
   destroyCharts();
   renderDashboard(abbr);
+  armHeatmaps(document.getElementById('dashboard')); // new tables each time: count-up their numbers
   setTimeout(()=> document.getElementById('statRow').scrollIntoView({behavior:'smooth', block:'start'}), 50);
   setTimeout(setupScrollSpy, 200);
 }
@@ -554,10 +672,14 @@ function renderDashboard(dept){
 
   const stats = [];
   if(overall){
-    stats.push({lbl:'2025 Avg', val:overall[3].toFixed(2)});
-    stats.push({lbl:'4yr Mean', val:(overall.reduce((a,b)=>a+b,0)/overall.length).toFixed(2)});
-    const trend = overall[3]-overall[0];
-    stats.push({lbl:'Trend (22→25)', val:(trend>0?'+':'')+trend.toFixed(2)});
+    // Some departments have no data for early years (e.g. EC has no 2022), so skip nulls.
+    const yrs = DEPT_DATA.overallYears;
+    const present = overall.map((v,i)=>({v, y:yrs[i]})).filter(p=>p.v!=null);
+    const first = present[0], last = present[present.length-1];
+    stats.push({lbl:`${last.y} Avg`, val:last.v.toFixed(2)});
+    stats.push({lbl:`${present.length}yr Mean`, val:(present.reduce((a,p)=>a+p.v,0)/present.length).toFixed(2)});
+    const trend = last.v-first.v;
+    stats.push({lbl:`Trend (${String(first.y).slice(2)}→${String(last.y).slice(2)})`, val:(trend>0?'+':'')+trend.toFixed(2)});
   }
   if(elec){
     if(elec.autumn && elec.autumn[1]) stats.push({lbl:'Elec Avg (A25)', val:elec.autumn[1][0].toFixed(2)});
@@ -651,7 +773,7 @@ function renderDashboard(dept){
 
   if(minors && minors.length>0){
     document.getElementById('cardMinors').style.display='';
-    const cols = ['Autumn 2024','Spring 2024','Autumn 2025','Spring 2025','Autumn 2022','Spring 2022','Autumn 2023','Spring 2023'];
+    const cols = ['Autumn 2022','Spring 2022','Autumn 2023','Spring 2023','Autumn 2024','Spring 2024','Autumn 2025','Spring 2025'];
     let html = '<table class="heatmap-min"><thead><tr><th></th>';
     cols.forEach(c => html+=`<th>${c}</th>`);
     html += '</tr></thead><tbody><tr><th class="rowlabel">'+dept+'</th>';
@@ -743,18 +865,22 @@ function processLogo(){
     const px = d.data;
     for(let i = 0; i < px.length; i += 4){
       const r = px[i], g = px[i+1], b = px[i+2];
-      const brightness = (r + g + b) / 3;
-      if(brightness > 180){
-        px[i] = 0x1a; px[i+1] = 0x13; px[i+2] = 0x33; px[i+3] = 255;
-      } else if(brightness < 140){
-        px[i] = 0xf0; px[i+1] = 0xea; px[i+2] = 0xf8; px[i+3] = 255;
-      } else {
-        const t = (brightness - 140) / (180 - 140);
-        px[i]   = Math.round(0xf0 + (0x1a - 0xf0) * t);
-        px[i+1] = Math.round(0xea + (0x13 - 0xea) * t);
-        px[i+2] = Math.round(0xf8 + (0x33 - 0xf8) * t);
-        px[i+3] = 255;
-      }
+      // Opacity = how far the pixel is from the white background, so the
+      // background becomes fully transparent and anti-aliased edges stay smooth.
+      const a = Math.max(0, Math.min(1, (238 - Math.min(r, g, b)) / 88));
+      if(a === 0){ px[i+3] = 0; continue; }
+      // Recover the ink colour without the white it was blended with.
+      const ir = Math.max(0, (r - 255 * (1 - a)) / a);
+      const ig = Math.max(0, (g - 255 * (1 - a)) / a);
+      const ib = Math.max(0, (b - 255 * (1 - a)) / a);
+      // Dark navy/slate ink turns light so it reads on the dark theme;
+      // the teal and green letters keep their brand colour.
+      const lum = 0.299 * ir + 0.587 * ig + 0.114 * ib;
+      const t = Math.max(0, Math.min(1, (lum - 60) / 50));
+      px[i]   = Math.round(0xf0 + (ir - 0xf0) * t);
+      px[i+1] = Math.round(0xea + (ig - 0xea) * t);
+      px[i+2] = Math.round(0xf8 + (ib - 0xf8) * t);
+      px[i+3] = Math.round(a * 255);
     }
     ctx.putImageData(d, 0, 0);
     ugacDark.src = c.toDataURL();
@@ -787,10 +913,10 @@ function applyTheme(theme){
     c.update();
   });
 }
-applyTheme(localStorage.getItem('theme')||'light');
+applyTheme((()=>{ try{ return localStorage.getItem('theme'); }catch(e){ return null; } })()||'light');
 themeToggle.addEventListener('click',()=>{
   const next = htmlEl.getAttribute('data-theme')==='dark'?'light':'dark';
-  localStorage.setItem('theme',next);
+  try{ localStorage.setItem('theme', next); }catch(e){} // storage blocked (e.g. data: or file previews)
   applyTheme(next);
 });
 

@@ -9,6 +9,7 @@
 <script>/*__CHARTJS_INLINE__*/</script>
 <style>
 :root{
+  --hover-text:#5B3FBF; --hover-glow:rgba(91,63,191,0.22); /* heading/bold hover: deep violet */
   --cream:#FDF6D9; --cream-deep:#FBEFAF;
   --pink:#FFC7C7; --pink-deep:#FF9E9E; --pink-pale:#FFE7E7;
   --blue:#BFE6FB; --blue-deep:#8FCBEF; --blue-pale:#E6F6FE;
@@ -19,6 +20,7 @@
   --shadow-lift: 0 14px 34px rgba(36,28,61,0.14);
 }
 [data-theme="dark"]{
+  --hover-text:#FFE38A; --hover-glow:rgba(255,227,138,0.35); /* heading/bold hover: warm gold */
   --cream:#0f0a24;
   --cream-deep:#1a1240;
   --pink:#6b2f4a;
@@ -119,10 +121,10 @@ body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4a3d80;}
 
 h1,h2,h3,h4{font-family:'Outfit',system-ui,sans-serif; margin:0; letter-spacing:.2px; transition:color .15s ease, text-shadow .15s ease;}
-h1:hover,h2:hover,h3:hover,h4:hover{color:var(--pink-deep); text-shadow:0 2px 8px rgba(255,158,158,0.3);}
+h1:hover,h2:hover,h3:hover,h4:hover{color:var(--hover-text); text-shadow:0 2px 10px var(--hover-glow);}
 p{line-height:1.6;} a{color:inherit;}
 b{transition:color .15s ease, text-shadow .15s ease; cursor:default;}
-b:hover{color:var(--pink-deep); text-shadow:0 1px 6px rgba(255,158,158,0.25);}
+b:hover{color:var(--hover-text); text-shadow:0 1px 6px var(--hover-glow);}
 
 .container{max-width:1100px; margin:0 auto; padding:36px 32px 80px; position:relative; z-index:1;}
 .dept-layout{display:flex; gap:24px; align-items:flex-start;}
@@ -240,6 +242,8 @@ canvas{max-width:100%;}
 .logo-dark{display:none;}
 [data-theme="dark"] .logo-light{display:none;}
 [data-theme="dark"] .logo-dark{display:block;}
+[data-theme="dark"] .logo-ugac img{mix-blend-mode:normal; filter:none;} /* transparent logo blends with the dark background */
+[data-theme="dark"] .dav-name{color:#ece6fa !important;} /* brighter team name on dark (overrides inline ink-soft) */
 @media(max-width:700px){.logo-corner img{height:38px; mix-blend-mode:normal;} .dav-name{display:none!important;} .logo-dav{right:130px;}}
 
 /* ---------- PAGE ENTRANCE ---------- */
@@ -422,6 +426,7 @@ const tickHoverPlugin = {
   id: 'tickHover',
   afterInit(chart) { chart._tickHover = { active: -1, scaleKey: null }; },
   beforeEvent(chart, args) {
+    if (chart._entering) return; // don't cut short the entrance animation
     const ev = args.event;
     if (ev.type !== 'mousemove' && ev.type !== 'mouseout') return;
     if (ev.type === 'mouseout') { chart._tickHover = { active: -1, scaleKey: null }; chart.update('none'); return; }
@@ -474,6 +479,70 @@ const tickHoverPlugin = {
 };
 Chart.register(tickHoverPlugin);
 
+// ---- Scroll-triggered chart entrance animations ----
+// Charts are drawn without animation when created, then replay a bar-wave
+// entrance the first time they scroll into view (again after each dept switch).
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ENTRANCE_MAX_MS = 2000; // longest entrance (incl. delays) before normal animations return
+
+function entranceConfig(chart){
+  if(chart.config.type === 'bar'){
+    return { animation:{ duration:700, easing:'easeOutCubic',
+      delay:(c)=> c.type === 'data' ? Math.min(c.dataIndex * 90, 900) + c.datasetIndex * 140 : 0 } };
+  }
+  return { animation:{ duration:800, easing:'easeOutQuart' } };
+}
+
+function inViewport(el){
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight && r.height > 0;
+}
+
+function playEntrance(chart){
+  if(Chart.getChart(chart.canvas) !== chart) return; // destroyed meanwhile (dept switched)
+  if(!inViewport(chart.canvas)){
+    // Scrolled past (e.g. smooth-scrolling via the section nav) — wait for the next real view.
+    chart._entrancePending = true;
+    entranceObserver.observe(chart.canvas);
+    return;
+  }
+  const opts = chart.config.options;
+  opts.animation = entranceConfig(chart).animation;
+  chart._entering = true;
+  chart.canvas.style.opacity = '1';
+  chart.reset();   // bars snap to the axis
+  chart.update();  // then grow to their values
+  setTimeout(()=>{
+    if(Chart.getChart(chart.canvas) !== chart) return;
+    chart._entering = false;
+    opts.animation = { duration:450, easing:'easeOutQuart' };
+  }, ENTRANCE_MAX_MS);
+}
+
+const entranceObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    entranceObserver.unobserve(e.target);
+    const chart = Chart.getChart(e.target);
+    if(!chart || !chart._entrancePending) return;
+    chart._entrancePending = false;
+    setTimeout(()=> playEntrance(chart), 180);
+  });
+}, {threshold:0.2});
+
+Chart.register({
+  id:'chartEntrance',
+  beforeInit(chart){
+    chart.config.options.animation = false; // no animation at creation
+    if(REDUCED_MOTION) return;
+    chart._entrancePending = true;
+    chart.canvas.style.transition = 'opacity .25s ease';
+    chart.canvas.style.opacity = '0';
+    entranceObserver.unobserve(chart.canvas); // canvases are reused per dept; re-arm
+    entranceObserver.observe(chart.canvas);
+  }
+});
+
 let activeCharts = [];
 
 function destroyCharts(){ activeCharts.forEach(c => c.destroy()); activeCharts = []; }
@@ -510,6 +579,54 @@ function buildDeptGrid(){
   });
 }
 
+// ---- Heatmap numbers: count up + fade in when the table scrolls into view ----
+// Cells appear on a diagonal wave (top-left first) while each value counts up
+// from 0 to its real number. The original text is restored exactly at the end.
+function armHeatmaps(root){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('table.heatmap, table.heatmap-min').forEach(table => {
+    if(table._heatArmed) return;
+    table._heatArmed = true;
+    const items = [];
+    table.querySelectorAll('tbody tr').forEach((tr, row) => {
+      tr.querySelectorAll('td').forEach((td, col) => {
+        const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+        const nums = [];
+        for(let n = walker.nextNode(); n; n = walker.nextNode()){
+          const m = n.nodeValue.match(/^(\s*)(\d+\.\d+)(\s*)$/);
+          if(m) nums.push({node:n, pre:m[1], post:m[3], text:m[2], value:parseFloat(m[2]), dec:m[2].split('.')[1].length});
+        }
+        if(!nums.length) return;
+        nums.forEach(x => x.node.nodeValue = x.pre + (0).toFixed(x.dec) + x.post);
+        td.style.fontVariantNumeric = 'tabular-nums'; // stop digits jiggling while counting
+        td.style.opacity = '0';
+        td.style.transform = 'scale(.85)';
+        items.push({td, nums, delay: Math.min((row + col) * 45, 900)});
+      });
+    });
+    if(!items.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      if(!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      items.forEach(({td, nums, delay}) => {
+        setTimeout(() => {
+          td.style.transition = 'opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1)';
+          td.style.opacity = '1';
+          td.style.transform = 'scale(1)';
+          const start = performance.now(), dur = 850;
+          (function tick(now){
+            const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+            nums.forEach(x => x.node.nodeValue = x.pre + (p < 1 ? (x.value * eased).toFixed(x.dec) : x.text) + x.post);
+            if(p < 1) requestAnimationFrame(tick);
+            else { td.style.removeProperty('transition'); td.style.removeProperty('transform'); }
+          })(start);
+        }, delay);
+      });
+    }, {threshold: 0.15});
+    obs.observe(table);
+  });
+}
+
 function selectDept(abbr){
   document.querySelectorAll('.dept-card').forEach(c => c.classList.toggle('selected', c.dataset.dept===abbr));
   const ph = document.getElementById('placeholder');
@@ -518,6 +635,7 @@ function selectDept(abbr){
   document.getElementById('sectionNav').classList.add('visible');
   destroyCharts();
   renderDashboard(abbr);
+  armHeatmaps(document.getElementById('dashboard')); // new tables each time: count-up their numbers
   setTimeout(()=> document.getElementById('statRow').scrollIntoView({behavior:'smooth', block:'start'}), 50);
   setTimeout(setupScrollSpy, 200);
 }
@@ -540,10 +658,14 @@ function renderDashboard(dept){
 
   const stats = [];
   if(overall){
-    stats.push({lbl:'2025 Avg', val:overall[3].toFixed(2)});
-    stats.push({lbl:'4yr Mean', val:(overall.reduce((a,b)=>a+b,0)/overall.length).toFixed(2)});
-    const trend = overall[3]-overall[0];
-    stats.push({lbl:'Trend (22→25)', val:(trend>0?'+':'')+trend.toFixed(2)});
+    // Some departments have no data for early years (e.g. EC has no 2022), so skip nulls.
+    const yrs = DEPT_DATA.overallYears;
+    const present = overall.map((v,i)=>({v, y:yrs[i]})).filter(p=>p.v!=null);
+    const first = present[0], last = present[present.length-1];
+    stats.push({lbl:`${last.y} Avg`, val:last.v.toFixed(2)});
+    stats.push({lbl:`${present.length}yr Mean`, val:(present.reduce((a,p)=>a+p.v,0)/present.length).toFixed(2)});
+    const trend = last.v-first.v;
+    stats.push({lbl:`Trend (${String(first.y).slice(2)}→${String(last.y).slice(2)})`, val:(trend>0?'+':'')+trend.toFixed(2)});
   }
   if(elec){
     if(elec.autumn && elec.autumn[1]) stats.push({lbl:'Elec Avg (A25)', val:elec.autumn[1][0].toFixed(2)});
@@ -637,7 +759,7 @@ function renderDashboard(dept){
 
   if(minors && minors.length>0){
     document.getElementById('cardMinors').style.display='';
-    const cols = ['Autumn 2024','Spring 2024','Autumn 2025','Spring 2025','Autumn 2022','Spring 2022','Autumn 2023','Spring 2023'];
+    const cols = ['Autumn 2022','Spring 2022','Autumn 2023','Spring 2023','Autumn 2024','Spring 2024','Autumn 2025','Spring 2025'];
     let html = '<table class="heatmap-min"><thead><tr><th></th>';
     cols.forEach(c => html+=`<th>${c}</th>`);
     html += '</tr></thead><tbody><tr><th class="rowlabel">'+dept+'</th>';
@@ -729,18 +851,22 @@ function processLogo(){
     const px = d.data;
     for(let i = 0; i < px.length; i += 4){
       const r = px[i], g = px[i+1], b = px[i+2];
-      const brightness = (r + g + b) / 3;
-      if(brightness > 180){
-        px[i] = 0x1a; px[i+1] = 0x13; px[i+2] = 0x33; px[i+3] = 255;
-      } else if(brightness < 140){
-        px[i] = 0xf0; px[i+1] = 0xea; px[i+2] = 0xf8; px[i+3] = 255;
-      } else {
-        const t = (brightness - 140) / (180 - 140);
-        px[i]   = Math.round(0xf0 + (0x1a - 0xf0) * t);
-        px[i+1] = Math.round(0xea + (0x13 - 0xea) * t);
-        px[i+2] = Math.round(0xf8 + (0x33 - 0xf8) * t);
-        px[i+3] = 255;
-      }
+      // Opacity = how far the pixel is from the white background, so the
+      // background becomes fully transparent and anti-aliased edges stay smooth.
+      const a = Math.max(0, Math.min(1, (238 - Math.min(r, g, b)) / 88));
+      if(a === 0){ px[i+3] = 0; continue; }
+      // Recover the ink colour without the white it was blended with.
+      const ir = Math.max(0, (r - 255 * (1 - a)) / a);
+      const ig = Math.max(0, (g - 255 * (1 - a)) / a);
+      const ib = Math.max(0, (b - 255 * (1 - a)) / a);
+      // Dark navy/slate ink turns light so it reads on the dark theme;
+      // the teal and green letters keep their brand colour.
+      const lum = 0.299 * ir + 0.587 * ig + 0.114 * ib;
+      const t = Math.max(0, Math.min(1, (lum - 60) / 50));
+      px[i]   = Math.round(0xf0 + (ir - 0xf0) * t);
+      px[i+1] = Math.round(0xea + (ig - 0xea) * t);
+      px[i+2] = Math.round(0xf8 + (ib - 0xf8) * t);
+      px[i+3] = Math.round(a * 255);
     }
     ctx.putImageData(d, 0, 0);
     ugacDark.src = c.toDataURL();
@@ -773,10 +899,10 @@ function applyTheme(theme){
     c.update();
   });
 }
-applyTheme(localStorage.getItem('theme')||'light');
+applyTheme((()=>{ try{ return localStorage.getItem('theme'); }catch(e){ return null; } })()||'light');
 themeToggle.addEventListener('click',()=>{
   const next = htmlEl.getAttribute('data-theme')==='dark'?'light':'dark';
-  localStorage.setItem('theme',next);
+  try{ localStorage.setItem('theme', next); }catch(e){} // storage blocked (e.g. data: or file previews)
   applyTheme(next);
 });
 
