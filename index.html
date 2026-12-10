@@ -281,6 +281,10 @@ footer.revealed{opacity:1; transform:translateY(0);}
   .container{max-width:100%; padding:0;}
   body{background:#fff;}
 }
+.site-footer{text-align:center; padding:28px 16px 34px; margin-top:12px; font-size:15px; color:var(--ink-soft); border-top:1px solid var(--line); letter-spacing:.01em; font-weight:700;}
+.site-footer .heart{display:inline-block; margin:0 4px; color:#e5484d; animation:heartbeat 1.6s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.site-footer .heart{animation:none}}
 </style>
 </head>
 <body>
@@ -325,6 +329,8 @@ footer.revealed{opacity:1; transform:translateY(0);}
   </div>
 
 </div>
+
+<footer class="site-footer">Made with <span class="heart" aria-label="love">&#10084;&#65039;</span> by DAV Team, UGAC</footer>
 
 <script>
 const themeToggle = document.getElementById('themeToggle');
