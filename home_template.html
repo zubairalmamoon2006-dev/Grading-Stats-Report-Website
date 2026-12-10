@@ -285,6 +285,10 @@ footer.revealed{opacity:1; transform:translateY(0);}
 .site-footer .heart{display:inline-block; margin:0 4px; color:#e5484d; animation:heartbeat 1.6s ease-in-out infinite;}
 @keyframes heartbeat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
 @media (prefers-reduced-motion: reduce){.site-footer .heart{animation:none}}
+.sub-pill--link{text-decoration:none; cursor:pointer; margin-left:6px; background:var(--ink); color:var(--cream); animation-delay:.4s;}
+.sub-pill--link:hover{box-shadow:3px 3px 0 var(--yellow);}
+[data-theme="dark"] .sub-pill--link{background:#ece6fa; color:#1a1240; border-color:#ece6fa;}
+@media (max-width:560px){.sub-pill--link{margin:8px 0 0;}}
 </style>
 </head>
 <body>
@@ -297,7 +301,7 @@ footer.revealed{opacity:1; transform:translateY(0);}
 
   <section class="hero reveal">
     <h1>Grading Stats<br>Report 3.0</h1>
-    <div class="sub"><span class="sub-pill">Data Analytics and Visualization Team</span></div>
+    <div class="sub"><span class="sub-pill">Data Analytics and Visualization Team</span> <a class="sub-pill sub-pill--link" href="about.html">About the Team →</a></div>
     <div class="hero-meta">
       <div class="pill"><b>Contributed by</b>Harsh, Ummehani, Vishakha, Zubair</div>
       <div class="pill"><b>Project Led By</b>Rakshana</div>

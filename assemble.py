@@ -15,6 +15,13 @@ with open("index.html", "w", encoding="utf-8") as f:
     f.write(html)
 print("Written: index.html   size(kb)=", round(len(html)/1024,1))
 
+# ---- Build about.html (team page) ----
+with open("about_template.html", encoding="utf-8") as f:
+    ahtml = f.read()
+with open("about.html", "w", encoding="utf-8") as f:
+    f.write(ahtml)
+print("Written: about.html   size(kb)=", round(len(ahtml)/1024,1))
+
 # ---- Build report.html (full report) ----
 with open("template.html", encoding="utf-8") as f:
     html = f.read()

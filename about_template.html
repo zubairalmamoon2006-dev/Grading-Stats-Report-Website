@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About the DAV Team, Grading Stats Report 3.0</title>
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF6D9;
+  --cream-deep:#FBEFAF;
+  --pink:#FFC7C7;
+  --pink-deep:#FF9E9E;
+  --pink-pale:#FFE7E7;
+  --blue:#BFE6FB;
+  --blue-deep:#8FCBEF;
+  --blue-pale:#E6F6FE;
+  --green:#B7E4C7;
+  --yellow:#F7DE72;
+  --ink:#241C3D;
+  --ink-soft:#4A4266;
+  --paper:#FFFFFF;
+  --line:#EDE6C8;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow: 0 2px 12px rgba(36,28,61,0.06);
+  --shadow-lift: 0 6px 20px rgba(36,28,61,0.1);
+}
+[data-theme="dark"]{
+  --cream:#0f0a24;
+  --cream-deep:#1a1240;
+  --pink:#6b2f4a;
+  --pink-deep:#a04070;
+  --pink-pale:#2d1535;
+  --blue:#1e3a6a;
+  --blue-deep:#2e5599;
+  --blue-pale:#142850;
+  --green:#1a5a3a;
+  --yellow:#7a6520;
+  --ink:#e8e0f8;
+  --ink-soft:#9a8ec0;
+  --paper:#18103a;
+  --line:#2d2555;
+  --shadow: 0 6px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(100,80,180,0.08);
+  --shadow-lift: 0 14px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(100,80,180,0.1);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; overflow-x:hidden;}
+body{
+  margin:0;
+  font-family:'DM Sans',system-ui,sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+  background:var(--cream);
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #ffffff 140px, var(--cream) 50%, var(--pink-pale) 100%);
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(36,28,61,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36,28,61,0.06) 1px, transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.5) 100%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.5) 100%);
+}
+h1,h2,h3,h4{font-family:'Outfit',system-ui,sans-serif; margin:0; letter-spacing:.2px;}
+p{line-height:1.6;}
+a{color:inherit;}
+
+/* ---------- PAGE TRANSITION ---------- */
+.page-enter{animation:pageIn .5s ease both;}
+@keyframes pageIn{
+  from{opacity:0; transform:translateY(24px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ---------- LAYOUT ---------- */
+.container{
+  max-width:1100px; margin:0 auto; padding:40px 48px 90px;
+  position:relative; z-index:1;
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.visible{opacity:1; transform:translateY(0);}
+
+/* ---------- HERO ---------- */
+.hero{
+  border-radius:var(--radius); border:2px solid var(--ink);
+  background:linear-gradient(135deg, var(--pink) 0%, var(--pink-pale) 55%, var(--cream-deep) 100%);
+  padding:48px 40px; margin-bottom:28px; position:relative; overflow:hidden;
+  box-shadow:var(--shadow-lift);
+}
+.hero h1{font-size:clamp(34px,5vw,56px); font-weight:800; margin:14px 0 6px; position:relative; z-index:1; line-height:1.05; display:inline-block; transition:transform .2s ease, text-shadow .2s ease; cursor:default;}
+.hero h1:hover{transform:translateY(-4px); text-shadow:0 6px 20px rgba(36,28,61,0.2);}
+.hero .sub{font-size:18px; font-weight:600; color:var(--ink-soft); position:relative; z-index:1;}
+.sub-pill{
+  display:inline-block;
+  background:var(--paper); border:2px solid var(--ink); border-radius:999px;
+  padding:5px 14px; font-size:13.5px; font-weight:700; color:var(--ink);
+  transition:transform .2s ease, box-shadow .2s ease; cursor:default;
+}
+.sub-pill:hover{transform:translateY(-3px); box-shadow:0 4px 14px rgba(36,28,61,0.15);}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; position:relative; z-index:1;}
+.pill{
+  background:var(--paper); border:2px solid var(--ink); border-radius:12px;
+  padding:10px 16px; font-size:13px; font-weight:600;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.pill:hover{transform:translateY(-2px); box-shadow:0 4px 12px rgba(36,28,61,0.12);}
+.pill b{font-family:'Outfit'; display:block; font-size:14px; margin-bottom:1px;}
+
+/* ---------- TOC GRID ---------- */
+.toc-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px;
+}
+@media (max-width:900px){.toc-grid{grid-template-columns:repeat(2,1fr);}}
+.toc-card{
+  background:var(--paper); border:2px solid var(--ink); border-radius:14px;
+  padding:16px 14px; text-decoration:none; color:var(--ink);
+  display:flex; flex-direction:column; gap:10px;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  will-change:transform;
+}
+.toc-card:hover{transform:translate(-2px,-2px) scale(1.03); box-shadow:4px 4px 0 var(--ink); border-color:var(--pink-deep);}
+.toc-num{
+  width:28px;height:28px;border-radius:8px; background:var(--blue);
+  border:2px solid var(--ink); display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono'; font-weight:700; font-size:12px;
+}
+.toc-card span.label{font-weight:700; font-size:13.5px; line-height:1.3;}
+
+/* ---------- CARD ---------- */
+.card{
+  background:var(--paper); border:2px solid var(--ink); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:hidden; margin-bottom:18px;
+}
+.card-header{
+  padding:16px 24px; border-bottom:2px solid var(--ink);
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between;
+}
+.card-header.yellow{background:linear-gradient(120deg,var(--yellow),var(--cream-deep));}
+.card-header h2{font-size:20px; font-weight:700;}
+.card-header .tag{
+  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px;
+  background:var(--paper); border:2px solid var(--ink); padding:4px 10px; border-radius:999px;
+}
+.card-body{padding:24px;}
+
+footer{
+  text-align:center; padding:30px 20px 40px; color:var(--ink-soft); font-size:13px;
+}
+
+/* ---------- LOGOS ---------- */
+.logo-corner{position:absolute; z-index:10; pointer-events:none;}
+.logo-ugac{top:14px; left:-84px;}
+.logo-dav{top:14px; right:-16px;}
+.logo-corner img{height:48px; width:auto; mix-blend-mode:multiply;}
+.logo-dark{display:none;}
+[data-theme="dark"] .logo-light{display:none;}
+[data-theme="dark"] .logo-dark{display:block;}
+[data-theme="dark"] .logo-ugac img{mix-blend-mode:normal; filter:none;} /* transparent logo blends with the dark background */
+@media(max-width:980px){.logo-corner img{height:36px; mix-blend-mode:normal;} .logo-ugac{left:16px;} .logo-dav{right:80px;}}
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle{
+  position:fixed; top:18px; right:18px; z-index:200;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px;height:38px;border-radius:10px; border:2px solid var(--ink);
+  background:var(--yellow); font-size:17px; cursor:pointer;
+  transition:transform .12s ease;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.theme-toggle:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);}
+.theme-toggle:active{transform:translate(1px,1px); box-shadow:0px 0px 0 var(--ink);}
+
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] body{
+  background-image:linear-gradient(180deg, #0f0a24 0%, #0f0a24 140px, #12092e 40%, #1a1040 100%);
+}
+[data-theme="dark"] body::before{
+  background-image:linear-gradient(rgba(140,120,220,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(140,120,220,0.06) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+[data-theme="dark"] .hero{
+  border-color:#4a3580;
+  box-shadow:0 14px 44px rgba(0,0,0,0.55), 0 0 60px rgba(80,50,160,0.15);
+}
+[data-theme="dark"] .card{
+  background:var(--paper); border-color:#3a2d6a;
+  box-shadow:0 6px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(100,80,180,0.12);
+}
+[data-theme="dark"] .card:hover{
+  box-shadow:0 10px 40px rgba(60,30,120,0.35), 0 0 0 1px rgba(140,100,220,0.18);
+}
+[data-theme="dark"] .card-header{border-color:#3a2d6a;}
+[data-theme="dark"] .card-header.yellow{background:linear-gradient(120deg,#3a3010,#2a2010);}
+[data-theme="dark"] .toc-card{
+  background:#1a1240; border-color:#3a2d6a;
+  box-shadow:2px 2px 0 #2a1a55;
+}
+[data-theme="dark"] .toc-card:hover{
+  box-shadow:0 6px 18px rgba(80,40,160,0.3);
+}
+[data-theme="dark"] .toc-card.parallax-focus{
+  box-shadow:0 10px 32px rgba(80,40,160,0.35);
+}
+[data-theme="dark"] .toc-num{background:#2a1a55; border-color:#3a2d6a; color:#e0d8f0;}
+[data-theme="dark"] .theme-toggle{
+  box-shadow:3px 3px 0 #2a1a55, 0 0 16px rgba(100,80,180,0.25);
+}
+[data-theme="dark"] .theme-toggle:hover{
+  box-shadow:4px 4px 0 #3a2570, 0 0 24px rgba(120,80,200,0.35);
+}
+[data-theme="dark"] .pill{background:#1a1240; border-color:#3a2d6a;}
+[data-theme="dark"] .sub-pill{background:#1a1240; border-color:#3a2d6a;}
+[data-theme="dark"] ::-webkit-scrollbar{width:8px;}
+[data-theme="dark"] ::-webkit-scrollbar-track{background:#0f0a24;}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#3a2d6a; border-radius:4px;}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4a3d80;}
+
+@media (max-width:980px){
+  .container{padding:80px 18px 70px;}
+  .hero{padding:32px 20px;}
+  .card-body{padding:18px;}
+}
+/* ---------- TOC CARD PARALLAX FOCUS ---------- */
+.toc-card.parallax-focus{transform:scale(1.08); box-shadow:0 10px 32px rgba(36,28,61,0.2); border-color:var(--pink-deep); z-index:2;}
+.toc-card.parallax-far{transform:scale(0.93); opacity:0.65;}
+
+/* ---------- HERO ENTRANCE ---------- */
+.hero{
+  opacity:0; transform:translateY(30px) scale(0.97);
+  transition:opacity .6s ease, transform .6s cubic-bezier(.25,.46,.45,.94), box-shadow .3s ease;
+}
+.hero.revealed{opacity:1; transform:translateY(0) scale(1);}
+
+/* ---------- CARD ENTRANCE ---------- */
+.card{
+  opacity:0; transform:translateY(24px) scale(0.98);
+  transition:opacity .5s ease, transform .5s cubic-bezier(.25,.46,.45,.94), box-shadow .2s ease;
+}
+.card.revealed{opacity:1; transform:translateY(0) scale(1);}
+
+/* ---------- PILL HOVER ---------- */
+.pill{
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.pill:hover{transform:translateY(-3px); box-shadow:0 6px 16px rgba(36,28,61,0.14);}
+
+/* ---------- SUB-PILL FLOAT ---------- */
+@keyframes floatPill{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-4px);}
+}
+.sub-pill{animation:floatPill 2.5s ease-in-out infinite;}
+
+/* ---------- FOOTER ENTRANCE ---------- */
+footer{
+  opacity:0; transform:translateY(16px);
+  transition:opacity .5s ease .3s, transform .5s ease .3s;
+}
+footer.revealed{opacity:1; transform:translateY(0);}
+
+/* ---------- REDUCED MOTION ---------- */
+@media(prefers-reduced-motion:reduce){
+  .hero, .card, .toc-card, footer, .pill, .sub-pill{
+    transition:none !important; animation:none !important;
+    transform:none !important; opacity:1 !important;
+  }
+}
+
+@media print{
+  .theme-toggle{display:none;}
+  .container{max-width:100%; padding:0;}
+  body{background:#fff;}
+}
+.site-footer{text-align:center; padding:28px 16px 34px; margin-top:12px; font-size:15px; color:var(--ink-soft); border-top:1px solid var(--line); letter-spacing:.01em; font-weight:700;}
+.site-footer .heart{display:inline-block; margin:0 4px; color:#e5484d; animation:heartbeat 1.6s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.site-footer .heart{animation:none}}
+
+/* ---------- ABOUT PAGE ---------- */
+.back-link{display:inline-flex; align-items:center; gap:6px; margin-bottom:18px; padding:7px 14px; border:2px solid var(--ink); border-radius:999px; background:var(--paper); color:var(--ink); font-weight:700; font-size:13.5px; text-decoration:none; box-shadow:2px 2px 0 var(--ink); transition:transform .15s ease, box-shadow .15s ease; position:relative; z-index:1;}
+.back-link:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);}
+.hero .eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--ink-soft); position:relative; z-index:1;}
+.about-text{font-size:16.5px; line-height:1.75; color:var(--ink-soft); max-width:820px; margin:16px 0 0; position:relative; z-index:1;}
+.about-text strong{color:var(--ink);}
+.card-header.pink{background:linear-gradient(120deg,var(--pink),var(--pink-pale));}
+.card-header.blue{background:linear-gradient(120deg,var(--blue),var(--blue-pale));}
+.mates{display:flex; flex-wrap:wrap; justify-content:center; gap:16px;} /* a short last row stays centred */
+.mates > .mate{flex:0 1 214px;}
+.mate{background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:22px 8px 18px; text-align:center; box-shadow:2px 2px 0 var(--ink); transition:transform .25s ease, box-shadow .25s ease;}
+.mate:hover{transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink);}
+.mate__face{display:block; width:112px; height:112px; margin:0 auto 14px; border-radius:50%; overflow:hidden; border:3px solid var(--ink); background:var(--blue-pale); box-shadow:0 0 0 4px var(--cream-deep);}
+.mate__face img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease;}
+.mate:hover .mate__face img{transform:scale(1.07);}
+.mate__name{font-size:16px; font-weight:700;}
+.mate__role{margin:2px 0 12px; font-size:13.5px; font-weight:600; color:var(--ink-soft);}
+.mate__links{display:flex; justify-content:center; gap:8px;}
+.mate__links a{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:2px solid var(--ink); border-radius:10px; background:var(--yellow); color:var(--ink); box-shadow:2px 2px 0 var(--ink); transition:transform .12s ease, box-shadow .12s ease;}
+.mate__links a:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);}
+.mate__links svg{width:17px; height:17px;}
+.team-lead{margin:0 0 18px; text-align:center; font-weight:600; color:var(--ink-soft);}
+[data-theme="dark"] .back-link{background:#1a1240; border-color:#3a2d6a; box-shadow:2px 2px 0 #2a1a55;}
+[data-theme="dark"] .card-header.pink{background:linear-gradient(120deg,#4a1f38,#2d1535);}
+[data-theme="dark"] .card-header.blue{background:linear-gradient(120deg,#1e3a6a,#142850);}
+[data-theme="dark"] .mate{background:#1a1240; border-color:#3a2d6a; box-shadow:2px 2px 0 #2a1a55;}
+[data-theme="dark"] .mate:hover{box-shadow:0 8px 24px rgba(80,40,160,0.35);}
+[data-theme="dark"] .mate__face{border-color:#4a3580; box-shadow:0 0 0 4px #2a1a55;}
+[data-theme="dark"] .mate__links a{background:#2a1a55; border-color:#4a3580; color:#ece6fa; box-shadow:2px 2px 0 #120a30;}
+[data-theme="dark"] .mate__links a:hover{background:#7a6520; color:#fff;}
+@media (max-width:560px){.mates > .mate{flex-basis:calc(50% - 8px);} .mate__face{width:88px; height:88px;}}
+@media(prefers-reduced-motion:reduce){.mate, .mate__face img{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+<div class="container page-enter">
+  <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
+  <div class="logo-corner logo-dav"><img src="images/dav.png" alt="DAV Team"></div>
+
+  <a class="back-link" href="index.html">← Back to Home</a>
+
+  <section class="hero">
+    <div class="eyebrow">Who we are</div>
+    <h1>About the DAV Team</h1>
+    <p class="about-text">We are the <strong>Data Analytics and Visualization (DAV) Team</strong>, a part of the Undergraduate Academic Council (UGAC) at IIT Bombay. Since its inception in 2018, the DAV Team is an interdisciplinary group dedicated to helping students make better academic decisions. We build tools, dashboards and reports that make information about courses, grading trends, semester planning and other academic opportunities easier to understand and use. We also work with academic and institute bodies to analyse institutional data and develop solutions that benefit the student community. At the same time, the team offers students the opportunity to work on real-world data science projects, learn practical skills, and create resources that make a meaningful difference to campus life.</p>
+  </section>
+
+  <p class="team-lead">Two team heads and seven data analysts build and run every DAV tool.</p>
+
+  <div class="card">
+    <div class="card-header pink"><h2>Team Heads</h2><span class="tag">2 heads</span></div>
+    <div class="card-body">
+      <div class="mates mates--heads">
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/rakshana.jpg" alt="Rakshana Sundaram" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Rakshana Sundaram</h3>
+          <p class="mate__role">Head</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/rakshana-sundaram05" target="_blank" rel="noopener" aria-label="Rakshana Sundaram on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Rakshana" aria-label="Email Rakshana through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/shrestha.jpg" alt="Shrestha Khatri" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Shrestha Khatri</h3>
+          <p class="mate__role">Head</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/shrestha-khatri-57a887315" target="_blank" rel="noopener" aria-label="Shrestha Khatri on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Shrestha" aria-label="Email Shrestha through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header blue"><h2>Team Members</h2><span class="tag">7 data analysts</span></div>
+    <div class="card-body">
+      <div class="mates">
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/aryan.jpg" alt="Aryan Chauhan" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Aryan Chauhan</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/aryan-chauhan-571776az/" target="_blank" rel="noopener" aria-label="Aryan Chauhan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Aryan" aria-label="Email Aryan through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/ayush.jpg" alt="Ayush Deshmukh" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Ayush Deshmukh</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/ayush-deshmukh-bb6a8a379/" target="_blank" rel="noopener" aria-label="Ayush Deshmukh on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Ayush" aria-label="Email Ayush through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/vedant.jpg" alt="Vedant Iyengar" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Vedant Iyengar</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/vedant-iyengar-046781397/" target="_blank" rel="noopener" aria-label="Vedant Iyengar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Vedant" aria-label="Email Vedant through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/harsh.jpg" alt="Harsh Prajapat" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Harsh Prajapat</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/harsh-prajapat-a39341386/" target="_blank" rel="noopener" aria-label="Harsh Prajapat on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Harsh" aria-label="Email Harsh through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/ummehani.jpg" alt="Ummehani Chakkiwala" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Ummehani Chakkiwala</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/ummehani-chakkiwala-502b1136b/" target="_blank" rel="noopener" aria-label="Ummehani Chakkiwala on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Ummehani" aria-label="Email Ummehani through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/vishakha.jpg" alt="Vishakha Arekar" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Vishakha Arekar</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/vishakha-arekar-8b5a53372/" target="_blank" rel="noopener" aria-label="Vishakha Arekar on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Vishakha" aria-label="Email Vishakha through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+        <article class="mate">
+          <span class="mate__face"><img src="images/team/zubair.jpg" alt="Zubair Al Mamoon" loading="lazy" width="240" height="240"></span>
+          <h3 class="mate__name">Zubair Al Mamoon</h3>
+          <p class="mate__role">Data Analyst</p>
+          <div class="mate__links"><a href="https://www.linkedin.com/in/zubair-al-mamoon-493353367/" target="_blank" rel="noopener" aria-label="Zubair Al Mamoon on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:heads.davteam@gmail.com?subject=For%20Zubair" aria-label="Email Zubair through the team inbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">Made with <span class="heart" aria-label="love">&#10084;&#65039;</span> by DAV Team, UGAC</footer>
+
+<script>
+const themeToggle = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+const ugacLight = document.querySelector('.logo-light');
+const ugacDark = document.querySelector('.logo-dark');
+
+function processLogo(){
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = function(){
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, c.width, c.height);
+    const px = d.data;
+    for(let i = 0; i < px.length; i += 4){
+      const r = px[i], g = px[i+1], b = px[i+2];
+      // Opacity = how far the pixel is from the white background, so the
+      // background becomes fully transparent and anti-aliased edges stay smooth.
+      const a = Math.max(0, Math.min(1, (238 - Math.min(r, g, b)) / 88));
+      if(a === 0){ px[i+3] = 0; continue; }
+      // Recover the ink colour without the white it was blended with.
+      const ir = Math.max(0, (r - 255 * (1 - a)) / a);
+      const ig = Math.max(0, (g - 255 * (1 - a)) / a);
+      const ib = Math.max(0, (b - 255 * (1 - a)) / a);
+      // Dark navy/slate ink turns light so it reads on the dark theme;
+      // the teal and green letters keep their brand colour.
+      const lum = 0.299 * ir + 0.587 * ig + 0.114 * ib;
+      const t = Math.max(0, Math.min(1, (lum - 60) / 50));
+      px[i]   = Math.round(0xf0 + (ir - 0xf0) * t);
+      px[i+1] = Math.round(0xea + (ig - 0xea) * t);
+      px[i+2] = Math.round(0xf8 + (ib - 0xf8) * t);
+      px[i+3] = Math.round(a * 255);
+    }
+    ctx.putImageData(d, 0, 0);
+    ugacDark.src = c.toDataURL();
+  };
+  img.src = 'images/ugac.jpg';
+}
+processLogo();
+
+function applyTheme(theme){
+  const isDark = theme === 'dark';
+  if(isDark){
+    htmlEl.setAttribute('data-theme', 'dark');
+    themeToggle.textContent = '☀️';
+  } else {
+    htmlEl.removeAttribute('data-theme');
+    themeToggle.textContent = '🌙';
+  }
+}
+applyTheme((()=>{ try{ return localStorage.getItem('theme'); }catch(e){ return null; } })() || 'light');
+themeToggle.addEventListener('click', ()=>{
+  const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  try{ localStorage.setItem('theme', next); }catch(e){} // storage blocked (e.g. data: or file previews)
+  applyTheme(next);
+});
+
+// ---- Scroll Reveal ----
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=> revealObs.observe(el));
+
+// ---- Entrance: hero, cards, footer, then team cards one by one ----
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.hero, .card, footer').forEach((el, i) => setTimeout(() => el.classList.add('revealed'), 100 + i * 150));
+if(!reduce){
+  const mates = document.querySelectorAll('.mate');
+  mates.forEach(m => { m.style.opacity = '0'; m.style.transform = 'translateY(18px) scale(.96)'; });
+  const mateObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      mateObs.unobserve(e.target);
+      const m = e.target, i = [...mates].indexOf(m);
+      setTimeout(() => {
+        m.style.transition = 'opacity .45s ease, transform .45s cubic-bezier(.34,1.56,.64,1)';
+        m.style.opacity = '1'; m.style.transform = 'none';
+        setTimeout(() => { m.style.removeProperty('transition'); m.style.removeProperty('transform'); m.style.removeProperty('opacity'); }, 500);
+      }, (i < 2 ? i : i - 2) * 80);
+    });
+  }, {threshold: 0.15});
+  mates.forEach(m => mateObs.observe(m));
+}
+</script>
+</body>
+</html>
