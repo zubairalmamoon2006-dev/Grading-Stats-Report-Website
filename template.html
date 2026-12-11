@@ -1359,8 +1359,8 @@ butterflyChart('chartAvsG2', CHART_DATA.avsG2.labels, CHART_DATA.avsG2.a24, CHAR
   const ctx = document.getElementById('chartAA');
   const chart = new Chart(ctx, { type:'bar',
     data:{ labels: CHART_DATA.aa.labels, datasets:[
-      {label:'2024', data:[...CHART_DATA.aa.y2024], backgroundColor:PALETTE.blue, borderColor:PALETTE.ink, borderWidth:1.2, borderRadius:4},
-      {label:'2025', data:[...CHART_DATA.aa.y2025], backgroundColor:PALETTE.pink, borderColor:PALETTE.ink, borderWidth:1.2, borderRadius:4},
+      {label:'2024  (n=1503, μ=20.0%)', data:[...CHART_DATA.aa.y2024], backgroundColor:PALETTE.blue, borderColor:PALETTE.ink, borderWidth:1.2, borderRadius:4},
+      {label:'2025  (n=1670, μ=20.6%)', data:[...CHART_DATA.aa.y2025], backgroundColor:PALETTE.pink, borderColor:PALETTE.ink, borderWidth:1.2, borderRadius:4},
     ]},
     options:{ responsive:true,
       plugins:{legend:{position:'top',
