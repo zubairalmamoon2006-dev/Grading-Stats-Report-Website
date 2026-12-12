@@ -159,8 +159,9 @@ footer{
 
 /* ---------- LOGOS ---------- */
 .logo-corner{position:absolute; z-index:10; pointer-events:none;}
-.logo-ugac{top:14px; left:-84px;}
-.logo-dav{top:14px; right:-16px;}
+.logo-ugac{top:14px; left:max(-84px, calc(24px - max(0px, (100vw - 1100px) / 2)));} /* hangs left of the content, never past the window edge */
+.logo-dav{top:14px; right:max(-16px, calc(80px - max(0px, (100vw - 1100px) / 2)));} /* clears the theme toggle */
+@media (min-width:981px) and (max-width:1340px){.container{padding-top:84px;}} /* logo row sits above the content */
 .logo-corner img{height:48px; width:auto; mix-blend-mode:multiply;}
 .logo-dark{display:none;}
 [data-theme="dark"] .logo-light{display:none;}

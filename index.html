@@ -159,7 +159,7 @@ footer{
 
 /* ---------- LOGOS ---------- */
 .logo-corner{position:absolute; z-index:10; pointer-events:none;}
-.logo-ugac{top:14px; left:-84px;}
+.logo-ugac{top:14px; left:max(-84px, calc(24px - max(0px, (100vw - 1100px) / 2)));} /* hangs left of the content, never past the window edge */
 .logo-dav{top:14px; right:-16px;}
 .logo-corner img{height:48px; width:auto; mix-blend-mode:multiply;}
 .logo-dark{display:none;}
