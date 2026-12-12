@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/* set the theme before anything is drawn, so dark pages never flash light */try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grading Stats Report 3.0, DAV Team, UGAC</title>
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=3">
@@ -317,7 +318,7 @@ footer.revealed{opacity:1; transform:translateY(0);}
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
 
 <div class="container page-enter">
-  <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
+  <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac-dark.png" alt="UGAC" class="logo-dark"></div>
   <div class="logo-corner logo-dav"><img class="dav-light" src="images/dav.png" alt="DAV Team"><img class="dav-dark" src="images/dav-white.png" alt="DAV Team"></div>
 
   <section class="hero reveal">
@@ -358,44 +359,7 @@ footer.revealed{opacity:1; transform:translateY(0);}
 <script>
 const themeToggle = document.getElementById('themeToggle');
 const htmlEl = document.documentElement;
-const ugacLight = document.querySelector('.logo-light');
-const ugacDark = document.querySelector('.logo-dark');
 
-function processLogo(){
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = function(){
-    const c = document.createElement('canvas');
-    c.width = img.naturalWidth; c.height = img.naturalHeight;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0);
-    const d = ctx.getImageData(0, 0, c.width, c.height);
-    const px = d.data;
-    for(let i = 0; i < px.length; i += 4){
-      const r = px[i], g = px[i+1], b = px[i+2];
-      // Opacity = how far the pixel is from the white background, so the
-      // background becomes fully transparent and anti-aliased edges stay smooth.
-      const a = Math.max(0, Math.min(1, (238 - Math.min(r, g, b)) / 88));
-      if(a === 0){ px[i+3] = 0; continue; }
-      // Recover the ink colour without the white it was blended with.
-      const ir = Math.max(0, (r - 255 * (1 - a)) / a);
-      const ig = Math.max(0, (g - 255 * (1 - a)) / a);
-      const ib = Math.max(0, (b - 255 * (1 - a)) / a);
-      // Dark navy/slate ink turns light so it reads on the dark theme;
-      // the teal and green letters keep their brand colour.
-      const lum = 0.299 * ir + 0.587 * ig + 0.114 * ib;
-      const t = Math.max(0, Math.min(1, (lum - 60) / 50));
-      px[i]   = Math.round(0xf0 + (ir - 0xf0) * t);
-      px[i+1] = Math.round(0xea + (ig - 0xea) * t);
-      px[i+2] = Math.round(0xf8 + (ib - 0xf8) * t);
-      px[i+3] = Math.round(a * 255);
-    }
-    ctx.putImageData(d, 0, 0);
-    ugacDark.src = c.toDataURL();
-  };
-  img.src = 'images/ugac.jpg';
-}
-processLogo();
 
 function applyTheme(theme){
   const isDark = theme === 'dark';
