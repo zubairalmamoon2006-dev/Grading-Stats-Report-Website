@@ -324,13 +324,17 @@ canvas{max-width:100%;}
     transform:none !important; opacity:1 !important;
   }
 }
+/* DAV logo: dark theme shows only the arc and arrow, in white */
+.dav-dark{display:none !important;}
+[data-theme="dark"] .dav-light{display:none !important;}
+[data-theme="dark"] .dav-dark{display:block !important; mix-blend-mode:normal !important; filter:none !important;}
 </style>
 </head>
 <body>
 
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
 <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
-<div class="logo-corner logo-dav" style="display:flex;align-items:center;gap:8px;"><span class="dav-name" style="font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;">Data Analytics and Visualization Team</span><img src="images/dav.png" alt="DAV Team"></div>
+<div class="logo-corner logo-dav" style="display:flex;align-items:center;gap:8px;"><span class="dav-name" style="font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;">Data Analytics and Visualization Team</span><img class="dav-light" src="images/dav.png" alt="DAV Team"><img class="dav-dark" src="images/dav-white.png" alt="DAV Team"></div>
 
 <div class="container" style="padding-top:80px;">
   <div class="topbar">

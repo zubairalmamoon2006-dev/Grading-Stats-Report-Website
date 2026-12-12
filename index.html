@@ -305,6 +305,10 @@ footer.revealed{opacity:1; transform:translateY(0);}
   .logo-dav{right:184px;}
 }
 @media print{.about-btn{display:none;}}
+/* DAV logo: dark theme shows only the arc and arrow, in white */
+.dav-dark{display:none !important;}
+[data-theme="dark"] .dav-light{display:none !important;}
+[data-theme="dark"] .dav-dark{display:block !important; mix-blend-mode:normal !important; filter:none !important;}
 </style>
 </head>
 <body>
@@ -314,7 +318,7 @@ footer.revealed{opacity:1; transform:translateY(0);}
 
 <div class="container page-enter">
   <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
-  <div class="logo-corner logo-dav"><img src="images/dav.png" alt="DAV Team"></div>
+  <div class="logo-corner logo-dav"><img class="dav-light" src="images/dav.png" alt="DAV Team"><img class="dav-dark" src="images/dav-white.png" alt="DAV Team"></div>
 
   <section class="hero reveal">
     <h1>Grading Stats<br>Report 3.0</h1>

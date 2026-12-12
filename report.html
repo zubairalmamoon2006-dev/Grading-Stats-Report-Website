@@ -676,6 +676,10 @@ section.block.parallax-far{
     opacity:1 !important;
   }
 }
+/* DAV logo: dark theme shows only the arc and arrow, in white */
+.dav-dark{display:none !important;}
+[data-theme="dark"] .dav-light{display:none !important;}
+[data-theme="dark"] .dav-dark{display:block !important; mix-blend-mode:normal !important; filter:none !important;}
 </style>
 </head>
 <body>
@@ -687,7 +691,7 @@ section.block.parallax-far{
 <div class="app">
   <nav class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-badge"><img src="images/dav.png" alt="DAV" style="width:28px;height:auto;"></div>
+      <div class="brand-badge"><img class="dav-light" src="images/dav.png" alt="DAV" style="width:28px;height:auto;"><img class="dav-dark" src="images/dav-white.png" alt="DAV" style="width:28px;height:auto;"></div>
       <div class="brand-text">
         <div class="t1">Grading Stats 3.0</div>
         <div class="t2">Data Analytics &amp; Visualization Team</div>
@@ -714,7 +718,7 @@ section.block.parallax-far{
 
   <main class="main page-enter" style="position:relative;">
     <div class="logo-corner logo-ugac"><img src="images/ugac.jpg" alt="UGAC" class="logo-light"><img src="images/ugac.jpg" alt="UGAC" class="logo-dark"></div>
-    <div class="logo-corner logo-dav" style="display:flex;align-items:center;gap:8px;"><span class="dav-name" style="font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;">Data Analytics and Visualization Team</span><img src="images/dav.png" alt="DAV Team"></div>
+    <div class="logo-corner logo-dav" style="display:flex;align-items:center;gap:8px;"><span class="dav-name" style="font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;">Data Analytics and Visualization Team</span><img class="dav-light" src="images/dav.png" alt="DAV Team"><img class="dav-dark" src="images/dav-white.png" alt="DAV Team"></div>
 
     <!-- METHODOLOGY -->
     <section id="methodology" class="block reveal">
@@ -1049,7 +1053,7 @@ section.block.parallax-far{
     <div class="thankyou">
       <h2>Thank You</h2>
       <p>Grading Stats Report 3.0 · Data Analytics and Visualization Team · UGAC</p>
-      <div class="icon-orb"><img src="images/dav.png" alt="DAV Team"></div>
+      <div class="icon-orb"><img class="dav-light" src="images/dav.png" alt="DAV Team"><img class="dav-dark" src="images/dav-white.png" alt="DAV Team"></div>
     </div>
 
   </main>
