@@ -99,14 +99,14 @@ a{color:inherit;}
 }
 .hero h1{font-size:clamp(34px,5vw,56px); font-weight:800; margin:14px 0 6px; position:relative; z-index:1; line-height:1.05; display:inline-block; transition:transform .2s ease, text-shadow .2s ease; cursor:default;}
 .hero h1:hover{transform:translateY(-4px); text-shadow:0 6px 20px rgba(36,28,61,0.2);}
-.hero .sub{font-size:18px; font-weight:600; color:var(--ink-soft); position:relative; z-index:1;}
+.hero .sub{margin-top:14px; font-size:18px; font-weight:600; color:var(--ink-soft); position:relative; z-index:1;}
 .sub-pill{
   display:inline-block;
   background:var(--paper); border:2px solid var(--ink); border-radius:999px;
   padding:5px 14px; font-size:13.5px; font-weight:700; color:var(--ink);
   transition:transform .2s ease, box-shadow .2s ease; cursor:default;
 }
-.sub-pill:hover{transform:translateY(-3px); box-shadow:0 4px 14px rgba(36,28,61,0.15);}
+.sub-pill:hover{box-shadow:0 4px 14px rgba(36,28,61,0.15);}
 .hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; position:relative; z-index:1;}
 .pill{
   background:var(--paper); border:2px solid var(--ink); border-radius:12px;
@@ -256,11 +256,6 @@ footer{
 .pill:hover{transform:translateY(-3px); box-shadow:0 6px 16px rgba(36,28,61,0.14);}
 
 /* ---------- SUB-PILL FLOAT ---------- */
-@keyframes floatPill{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-4px);}
-}
-.sub-pill{animation:floatPill 2.5s ease-in-out infinite;}
 
 /* ---------- FOOTER ENTRANCE ---------- */
 footer{
