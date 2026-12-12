@@ -314,6 +314,16 @@ canvas{max-width:100%;}
 .dav-dark{display:none !important;}
 [data-theme="dark"] .dav-light{display:none !important;}
 [data-theme="dark"] .dav-dark{display:block !important; mix-blend-mode:normal !important; filter:none !important;}
+/* Colour scale under each heatmap: same stops as the cell colours (gen.py / colorForGrade) */
+.hm-scale{max-width:420px; margin:10px 0 4px; font-size:12px; font-weight:600;}
+.hm-scale__title{margin-bottom:6px;}
+.hm-scale__bar{height:12px; border-radius:6px; border:1.5px solid var(--ink); background:linear-gradient(90deg,rgb(198,239,206),rgb(255,235,156) 50%,rgb(248,105,107));}
+.hm-scale--ap .hm-scale__bar{background:linear-gradient(90deg,rgb(255,247,204),rgb(250,159,140) 50%,rgb(190,30,90));}
+.hm-scale__ticks{position:relative; height:16px; margin-top:4px; color:var(--ink-soft);}
+.hm-scale__ticks span{position:absolute; transform:translateX(-50%); white-space:nowrap;}
+.hm-scale__ticks span:first-child{transform:none;}
+.hm-scale__ticks span:last-child{transform:translateX(-100%);}
+@media print{.hm-scale__bar{-webkit-print-color-adjust:exact; print-color-adjust:exact;}}
 </style>
 </head>
 <body>
@@ -393,21 +403,21 @@ canvas{max-width:100%;}
     <div class="card" id="cardMinors" data-section="sec-minors">
       <div class="card-header blue"><h2>Minors Data</h2><span class="tag">M-tagged courses</span></div>
       <div class="card-body">
-        <div class="table-scroll" id="minorsTableWrap"></div>
+        <div class="table-scroll" id="minorsTableWrap"></div><div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">5</span><span style="left:20%">6</span><span style="left:40%">7</span><span style="left:60%">8</span><span style="left:80%">9</span><span style="left:100%">10</span></div></div>
       </div>
     </div>
 
     <div class="card" id="cardSoph" data-section="sec-soph">
       <div class="card-header pink"><h2>Sophomore Core Averages</h2></div>
       <div class="card-body">
-        <div class="table-scroll" id="sophTableWrap"></div>
+        <div class="table-scroll" id="sophTableWrap"></div><div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">6</span><span style="left:25%">7</span><span style="left:50%">8</span><span style="left:75%">9</span><span style="left:100%">10</span></div></div>
       </div>
     </div>
 
     <div class="card" id="cardThird" data-section="sec-third">
       <div class="card-header blue"><h2>Third-Year Core Averages</h2></div>
       <div class="card-body">
-        <div class="table-scroll" id="thirdTableWrap"></div>
+        <div class="table-scroll" id="thirdTableWrap"></div><div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">6</span><span style="left:25%">7</span><span style="left:50%">8</span><span style="left:75%">9</span><span style="left:100%">10</span></div></div>
       </div>
     </div>
     </div>

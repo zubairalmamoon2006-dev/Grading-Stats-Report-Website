@@ -666,6 +666,16 @@ section.block.parallax-far{
 .dav-dark{display:none !important;}
 [data-theme="dark"] .dav-light{display:none !important;}
 [data-theme="dark"] .dav-dark{display:block !important; mix-blend-mode:normal !important; filter:none !important;}
+/* Colour scale under each heatmap: same stops as the cell colours (gen.py / colorForGrade) */
+.hm-scale{max-width:420px; margin:10px 0 4px; font-size:12px; font-weight:600;}
+.hm-scale__title{margin-bottom:6px;}
+.hm-scale__bar{height:12px; border-radius:6px; border:1.5px solid var(--ink); background:linear-gradient(90deg,rgb(198,239,206),rgb(255,235,156) 50%,rgb(248,105,107));}
+.hm-scale--ap .hm-scale__bar{background:linear-gradient(90deg,rgb(255,247,204),rgb(250,159,140) 50%,rgb(190,30,90));}
+.hm-scale__ticks{position:relative; height:16px; margin-top:4px; color:var(--ink-soft);}
+.hm-scale__ticks span{position:absolute; transform:translateX(-50%); white-space:nowrap;}
+.hm-scale__ticks span:first-child{transform:none;}
+.hm-scale__ticks span:last-child{transform:translateX(-100%);}
+@media print{.hm-scale__bar{-webkit-print-color-adjust:exact; print-color-adjust:exact;}}
 </style>
 </head>
 <body>
@@ -743,7 +753,7 @@ section.block.parallax-far{
           <div class="two-col">
             <div>
               <div class="table-scroll">__FRESHIE_TABLE__</div>
-              <div class="legend-row"><span><i class="sw" style="background:#c6efce"></i>lower</span><span><i class="sw" style="background:#ffeb9c"></i>mid</span><span><i class="sw" style="background:#f8696b"></i>higher</span> average grade (out of 10)</div>
+              <div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">6</span><span style="left:25%">7</span><span style="left:50%">8</span><span style="left:75%">9</span><span style="left:100%">10</span></div></div>
             </div>
             <div class="note-box">
               <h4>What changed</h4>
@@ -760,7 +770,10 @@ section.block.parallax-far{
         <div class="card-header pink"><h2>② Mandatory Core Courses · Sophomores</h2></div>
         <div class="card-body">
           <div class="two-col">
-            <div class="table-scroll">__SOPH_TABLE__</div>
+            <div>
+              <div class="table-scroll">__SOPH_TABLE__</div>
+              <div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">6</span><span style="left:25%">7</span><span style="left:50%">8</span><span style="left:75%">9</span><span style="left:100%">10</span></div></div>
+            </div>
             <div class="note-box">
               <h4>Reading this heatmap</h4>
               <p>This heatmap compares the average grades of second year students across the 2024 and 2025 academic batches. The average grades are calculated exclusively using mandatory department core courses only.</p>
@@ -775,7 +788,10 @@ section.block.parallax-far{
         <div class="card-header pink"><h2>③ Mandatory Core Courses · Thirdies</h2></div>
         <div class="card-body">
           <div class="two-col">
-            <div class="table-scroll">__THIRD_TABLE__</div>
+            <div>
+              <div class="table-scroll">__THIRD_TABLE__</div>
+              <div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">6</span><span style="left:25%">7</span><span style="left:50%">8</span><span style="left:75%">9</span><span style="left:100%">10</span></div></div>
+            </div>
             <div class="note-box">
               <h4>Reading this heatmap</h4>
               <p>This heatmap compares the average grades of third year students across the 2024 and 2025 academic batches. The average grades are calculated exclusively using mandatory department core courses only.</p>
@@ -839,9 +855,11 @@ section.block.parallax-far{
         <div class="card-body">
           <div class="sec-kicker">2024 &amp; 2025</div>
           <div class="table-scroll">__MINORS_24_25_TABLE__</div>
+          <div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">5</span><span style="left:20%">6</span><span style="left:40%">7</span><span style="left:60%">8</span><span style="left:80%">9</span><span style="left:100%">10</span></div></div>
 
           <div class="sec-kicker" style="margin-top:24px;">2022 &amp; 2023</div>
           <div class="table-scroll">__MINORS_22_23_TABLE__</div>
+          <div class="hm-scale"><div class="hm-scale__title">Average grade (out of 10)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">5</span><span style="left:20%">6</span><span style="left:40%">7</span><span style="left:60%">8</span><span style="left:80%">9</span><span style="left:100%">10</span></div></div>
 
           <div class="note-box" style="margin-top:18px;">
             <h4>Notes</h4>
@@ -961,7 +979,10 @@ section.block.parallax-far{
         <div class="card-header pink"><h2>⑨ Department-wise AP Grade Distribution</h2></div>
         <div class="card-body">
           <div class="two-col">
-            <div class="table-scroll">__AP_TABLE__</div>
+            <div>
+              <div class="table-scroll">__AP_TABLE__</div>
+              <div class="hm-scale hm-scale--ap"><div class="hm-scale__title">AP grades given (% of AP capacity)</div><div class="hm-scale__bar"></div><div class="hm-scale__ticks"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div></div>
+            </div>
             <div class="note-box">
               <p>The maximum number of APs that can be given in a course is 2% of registered students, so the numbers represent the percentage of APs given relative to total AP capacity. Only courses with more than 50 students are considered.</p>
               <ul style="margin-top:10px;padding-left:18px;">
